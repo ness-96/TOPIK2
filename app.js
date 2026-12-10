@@ -26,6 +26,7 @@
       tabQuiz: "✍️ 실전 퀴즈",
       tabMatch: "🎮 매칭 게임",
       tabReading: "📰 미니 독해",
+      tabExam: "🎯 토픽 실전",
       tabWriting: "📝 한 줄 쓰기",
       themeToDark: "🌙 야간 모드",
       themeToLight: "☀️ 주간 모드",
@@ -90,6 +91,7 @@
       tabQuiz: "✍️ Quiz",
       tabMatch: "🎮 Match",
       tabReading: "📰 Mini Reading",
+      tabExam: "🎯 TOPIK Practice",
       tabWriting: "📝 Writing",
       themeToDark: "🌙 Dark Mode",
       themeToLight: "☀️ Light Mode",
@@ -154,6 +156,7 @@
       tabQuiz: "✍️ Тест",
       tabMatch: "🎮 Игры",
       tabReading: "📰 Чтение",
+      tabExam: "🎯 TOPIK Тест",
       tabWriting: "📝 Письмо",
       themeToDark: "🌙 Ночной режим",
       themeToLight: "☀️ Дневной режим",
@@ -218,6 +221,7 @@
       tabQuiz: "✍️ Тест",
       tabMatch: "🎮 Ігри",
       tabReading: "📰 Читання",
+      tabExam: "🎯 TOPIK Тест",
       tabWriting: "📝 Письмо",
       themeToDark: "🌙 Нічний режим",
       themeToLight: "☀️ Денний режим",
@@ -302,6 +306,7 @@
   let readingAnswers = {};
   let readingChecked = false;
   let readingShowTrans = false;
+  let examState = { answers: {}, checked: false, showAll: false };
   let writingWords = [];
   let autoPlay = { active: false, idx: 0, withEx: true, timerId: null };
   let currentAudio = null;
@@ -528,6 +533,7 @@
         readingAnswers = {};
         readingChecked = false;
         readingShowTrans = false;
+        examState = { answers: {}, checked: false, showAll: false };
         writingWords = [];
         srsState.queue = [];
         saveState();
@@ -559,6 +565,7 @@
       quiz: t("tabQuiz"),
       match: t("tabMatch"),
       reading: t("tabReading"),
+      exam: t("tabExam"),
       writing: t("tabWriting")
     };
     document.querySelectorAll("#modeTabs .mode-tab").forEach((tab) => {
@@ -605,6 +612,7 @@
     else if (state.mode === "quiz") renderQuizMode(ws, data);
     else if (state.mode === "match") renderMatchMode(ws, data);
     else if (state.mode === "reading") renderReadingMode(ws, data);
+    else if (state.mode === "exam") renderTopikExamMode(ws);
     else if (state.mode === "writing") renderWritingMode(ws, data);
   }
 
@@ -1912,7 +1920,147 @@
     }
   }
 
-  /* ==================== 7. WRITING LAB MODE ==================== */
+  /* ==================== 7. TOPIK II EXAM PRACTICE MODE ==================== */
+  function renderTopikExamMode(ws) {
+    const allItems = (window.TOPIK_EXAM_DATA && window.TOPIK_EXAM_DATA[state.currentDay]) || [];
+    if (!allItems.length) {
+      ws.innerHTML = `<div class="empty-state"><h3>이 날짜의 TOPIK 실전 문제가 준비 중입니다.</h3></div>`;
+      return;
+    }
+
+    // Show 3 core questions by default (e.g. vocab blank, synonym, reading/writing), expandable to all 6
+    const items = examState.showAll ? allItems : [allItems[0], allItems[1], allItems[3]].filter(Boolean);
+
+    function isItemCorrect(item) {
+      const userAns = examState.answers[item.id];
+      if (item.kind === "mcq") return userAns === item.answer;
+      const norm = String(userAns || "").trim().replace(/\s+/g, "");
+      return (item.sampleAnswers || []).some((a) => a.replace(/\s+/g, "") === norm);
+    }
+
+    const correctCount = examState.checked ? items.filter(isItemCorrect).length : 0;
+    const nums = ["①", "②", "③", "④"];
+
+    ws.innerHTML = `
+      <div class="exam-wrap">
+        <div class="controls-bar" style="margin-bottom:0;">
+          <div>
+            <h2 style="font-size:19px;">🎯 Day ${String(state.currentDay).padStart(2, "0")} TOPIK II 실전 문제</h2>
+            <p style="font-size:13px; color:var(--text-muted);">오늘 배운 어휘가 실제 TOPIK II 읽기·쓰기 문제에 어떻게 출제되는지 풀어 보세요.</p>
+          </div>
+          <div class="filter-group">
+            <button class="pill-btn ${!examState.showAll ? "active" : ""}" id="examSet3Btn">핵심 3문항</button>
+            <button class="pill-btn ${examState.showAll ? "active" : ""}" id="examSetAllBtn">전체 ${allItems.length}문항</button>
+          </div>
+        </div>
+
+        ${
+          examState.checked
+            ? `<div class="feedback-banner ${correctCount === items.length ? "ok" : "err"}">
+                 채점 결과: <strong>${correctCount} / ${items.length} 정답</strong>
+                 ${correctCount === items.length ? " — 완벽합니다! 🎉" : " — 아래 해설을 확인해 보세요."}
+               </div>`
+            : ""
+        }
+
+        ${items
+          .map((item, idx) => {
+            const userAns = examState.answers[item.id];
+            const ok = examState.checked ? isItemCorrect(item) : false;
+            return `
+              <article class="exam-item">
+                <div class="exam-head">
+                  <span class="exam-qnum">문제 ${idx + 1}</span>
+                  <span class="level-tag">${escapeHtml(item.badge)}</span>
+                </div>
+                <div class="exam-qtitle">${escapeHtml(item.question)}</div>
+                <div class="exam-passage">${item.passage}</div>
+
+                ${
+                  item.kind === "mcq"
+                    ? `<div class="choice-list">
+                         ${item.options
+                           .map((opt, oi) => {
+                             let cls = "";
+                             if (examState.checked) {
+                               if (oi === item.answer) cls = "correct";
+                               else if (userAns === oi) cls = "wrong";
+                             } else if (userAns === oi) {
+                               cls = "selected";
+                             }
+                             const styleSel = !examState.checked && userAns === oi ? "border-color:var(--primary); background:var(--primary-soft);" : "";
+                             return `<button class="choice-btn ${cls}" style="${styleSel}" data-qid="${item.id}" data-oi="${oi}" ${examState.checked ? "disabled" : ""}>${nums[oi]} ${escapeHtml(opt)}</button>`;
+                           })
+                           .join("")}
+                       </div>`
+                    : `<div class="typing-row">
+                         <input type="text" class="typing-input exam-short-input" data-qid="${item.id}" value="${escapeHtml(userAns || "")}" placeholder="(ㄱ)에 들어갈 알맞은 표현을 입력하세요..." ${examState.checked ? "disabled" : ""} />
+                       </div>`
+                }
+
+                ${
+                  examState.checked
+                    ? `<div class="exam-explain">
+                         <div style="font-weight:800; color:${ok ? "var(--success)" : "var(--danger)"};">
+                           ${ok ? "✅ 정답입니다!" : `❌ 오답 — 정답: ${item.kind === "mcq" ? `${nums[item.answer]} ${escapeHtml(item.options[item.answer])}` : escapeHtml(item.modelAnswer)}`}
+                         </div>
+                         <div><b>해설:</b> ${escapeHtml(item.explain.ko)}</div>
+                         <div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(item.explain.en)}</span></div>
+                         <div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(item.explain.ru)}</span></div>
+                         <div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(item.explain.uk)}</span></div>
+                       </div>`
+                    : ""
+                }
+              </article>
+            `;
+          })
+          .join("")}
+
+        <div class="fc-nav" style="justify-content:flex-start;">
+          <button class="btn btn-primary" id="gradeExamBtn">${escapeHtml(t("readingCheck"))}</button>
+          <button class="btn" id="resetExamBtn">${escapeHtml(t("readingReset"))}</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("examSet3Btn").addEventListener("click", () => {
+      examState.showAll = false;
+      examState.checked = false;
+      renderTopikExamMode(ws);
+    });
+    document.getElementById("examSetAllBtn").addEventListener("click", () => {
+      examState.showAll = true;
+      examState.checked = false;
+      renderTopikExamMode(ws);
+    });
+
+    ws.querySelectorAll(".choice-btn[data-qid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (examState.checked) return;
+        examState.answers[btn.dataset.qid] = Number(btn.dataset.oi);
+        renderTopikExamMode(ws);
+      });
+    });
+
+    ws.querySelectorAll(".exam-short-input").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        examState.answers[inp.dataset.qid] = inp.value;
+      });
+    });
+
+    document.getElementById("gradeExamBtn").addEventListener("click", () => {
+      examState.checked = true;
+      renderTopikExamMode(ws);
+    });
+
+    document.getElementById("resetExamBtn").addEventListener("click", () => {
+      examState.answers = {};
+      examState.checked = false;
+      renderTopikExamMode(ws);
+    });
+  }
+
+  /* ==================== 8. WRITING LAB MODE ==================== */
   function renderWritingMode(ws, data) {
     if (writingWords.length !== 3) {
       writingWords = shuffle(data.words).slice(0, 3);

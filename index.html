@@ -1252,6 +1252,69 @@
       color: var(--text);
     }
 
+    /* TOPIK II Exam Practice */
+    .exam-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .exam-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .exam-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .exam-qnum {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .exam-qtitle {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .exam-passage {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      color: var(--text);
+    }
+    .exam-passage u {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .exam-explain {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     /* SRS Rating Buttons */
     .srs-rate-grid {
       display: grid;
@@ -1364,6 +1427,7 @@
           <button class="mode-tab" data-mode="quiz">✍️ 실전 퀴즈</button>
           <button class="mode-tab" data-mode="match">🎮 매칭 게임</button>
           <button class="mode-tab" data-mode="reading">📰 미니 독해</button>
+          <button class="mode-tab" data-mode="exam">🎯 토픽 실전</button>
           <button class="mode-tab" data-mode="writing">📝 한 줄 쓰기</button>
         </nav>
       </header>
@@ -1378,6 +1442,7 @@
   <script src="data.js"></script>
   <script src="data-extra.js"></script>
   <script src="data-reading-extra.js"></script>
+  <script src="data-topik-exam.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
