@@ -742,15 +742,15 @@
     `;
 
     function getFilteredWords() {
-      const q = searchQuery.trim().toLowerCase();
+      const q = searchQuery.trim().normalize("NFC").toLowerCase();
       return data.words.filter((w) => {
         if (statusFilter === "learned" && !state.memorized[w.id]) return false;
         if (statusFilter === "unlearned" && state.memorized[w.id]) return false;
         if (statusFilter === "starred" && !state.starred[w.id]) return false;
         if (!q) return true;
         return (
-          w.word.toLowerCase().includes(q) ||
-          w.ko.toLowerCase().includes(q) ||
+          w.word.normalize("NFC").toLowerCase().includes(q) ||
+          w.ko.normalize("NFC").toLowerCase().includes(q) ||
           w.en.toLowerCase().includes(q) ||
           w.ru.toLowerCase().includes(q) ||
           w.uk.toLowerCase().includes(q)
@@ -868,8 +868,18 @@
     });
 
     const searchInput = document.getElementById("searchInput");
+    let isComposing = false;
+    searchInput.addEventListener("compositionstart", () => {
+      isComposing = true;
+    });
+    searchInput.addEventListener("compositionend", (e) => {
+      isComposing = false;
+      searchQuery = e.target.value;
+      renderStudyCards();
+    });
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      if (isComposing || e.isComposing) return;
       renderStudyCards();
     });
 
