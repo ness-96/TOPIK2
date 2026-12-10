@@ -271,6 +271,15 @@
   let readingChecked = false;
   let writingWords = [];
   let autoPlay = { active: false, idx: 0, withEx: true, timerId: null };
+  let currentAudio = null;
+
+  function stopAudio() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+  }
 
   function todayStr() {
     const d = new Date();
@@ -326,9 +335,7 @@
       clearInterval(matchState.speedTimerId);
       matchState.speedTimerId = null;
     }
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopAudio();
   }
 
   function showToast(msg) {
@@ -339,21 +346,21 @@
     el._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
-  function speakKorean(text, onEnd) {
-    if (!("speechSynthesis" in window)) {
-      showToast("이 브라우저에서는 음성 읽기를 지원하지 않습니다.");
-      if (onEnd) onEnd();
-      return;
+  function playAudioKey(key, onEnd) {
+    stopAudio();
+    const audio = new Audio(`audio/${key}.mp3`);
+    currentAudio = audio;
+    if (onEnd) {
+      audio.onended = () => {
+        if (currentAudio === audio) onEnd();
+      };
+      audio.onerror = () => {
+        if (currentAudio === audio) onEnd();
+      };
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "ko-KR";
-    utter.rate = 0.92;
-    const voices = window.speechSynthesis.getVoices();
-    const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
-    if (koVoice) utter.voice = koVoice;
-    if (onEnd) utter.onend = onEnd;
-    window.speechSynthesis.speak(utter);
+    audio.play().catch(() => {
+      if (onEnd) onEnd();
+    });
   }
 
   function escapeHtml(str) {
@@ -574,24 +581,24 @@
     const statusEl = document.getElementById("autoPlayStatus");
     if (statusEl) statusEl.textContent = `재생 중 (${autoPlay.idx + 1}/${words.length}): ${w.word}`;
 
-    speakKorean(w.word, () => {
+    playAudioKey(`${w.id}_w`, () => {
       if (!autoPlay.active) return;
       if (autoPlay.withEx) {
         autoPlay.timerId = setTimeout(() => {
           if (!autoPlay.active) return;
-          speakKorean(w.ex, () => {
+          playAudioKey(`${w.id}_ex`, () => {
             if (!autoPlay.active) return;
             autoPlay.timerId = setTimeout(() => {
               autoPlay.idx++;
               runAutoPlayStep(words);
-            }, 1300);
+            }, 1200);
           });
-        }, 900);
+        }, 700);
       } else {
         autoPlay.timerId = setTimeout(() => {
           autoPlay.idx++;
           runAutoPlayStep(words);
-        }, 1500);
+        }, 1400);
       }
     });
   }
@@ -663,7 +670,7 @@
                           <span class="pos-tag">${escapeHtml(w.pos)}</span>
                         </div>
                         <div class="card-actions">
-                          <button class="icon-btn speak-word" data-text="${escapeHtml(w.word)}" title="발음 듣기">🔊</button>
+                          <button class="icon-btn speak-word" data-audio="${w.id}_w" title="발음 듣기">🔊</button>
                           <button class="icon-btn toggle-star ${isStar ? "starred" : ""}" data-id="${w.id}" title="북마크">★</button>
                           <button class="icon-btn toggle-mem ${isMem ? "checked" : ""}" data-id="${w.id}" title="암기 완료">✓</button>
                         </div>
@@ -686,7 +693,7 @@
                         state.langs.ex
                           ? `<div class="example-box">
                                <span>${highlightWordInExample(w.ex, w.word)}</span>
-                               <button class="icon-btn speak-word" data-text="${escapeHtml(w.ex)}" title="예문 듣기" style="flex-shrink:0;">▶</button>
+                               <button class="icon-btn speak-word" data-audio="${w.id}_ex" title="예문 듣기" style="flex-shrink:0;">▶</button>
                              </div>`
                           : ""
                       }
@@ -780,7 +787,7 @@
     });
 
     ws.querySelectorAll(".speak-word").forEach((btn) => {
-      btn.addEventListener("click", () => speakKorean(btn.dataset.text));
+      btn.addEventListener("click", () => playAudioKey(btn.dataset.audio));
     });
 
     ws.querySelectorAll(".toggle-mem").forEach((btn) => {
@@ -901,8 +908,8 @@
       srsState.flipped = !srsState.flipped;
       document.getElementById("srsCard").classList.toggle("flipped", srsState.flipped);
     });
-    document.getElementById("srsSpeakBtn").addEventListener("click", () => speakKorean(card.word));
-    document.getElementById("srsBackSpeak").addEventListener("click", () => speakKorean(card.ex));
+    document.getElementById("srsSpeakBtn").addEventListener("click", () => playAudioKey(`${card.id}_w`));
+    document.getElementById("srsBackSpeak").addEventListener("click", () => playAudioKey(`${card.id}_ex`));
 
     ws.querySelectorAll("[data-srs-scope]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -1055,8 +1062,8 @@
     });
 
     const speakBtn = document.getElementById("fcSpeakBtn");
-    if (speakBtn) speakBtn.addEventListener("click", () => speakKorean(card.word));
-    document.getElementById("fcBackSpeak").addEventListener("click", () => speakKorean(card.ex));
+    if (speakBtn) speakBtn.addEventListener("click", () => playAudioKey(`${card.id}_w`));
+    document.getElementById("fcBackSpeak").addEventListener("click", () => playAudioKey(`${card.id}_ex`));
 
     document.getElementById("fcPrev").addEventListener("click", () => {
       fcState.index = (fcState.index - 1 + list.length) % list.length;
@@ -1294,8 +1301,8 @@
     `;
 
     if (q.qType === "audio") {
-      setTimeout(() => speakKorean(w.word), 150);
-      document.getElementById("audioPromptBtn").addEventListener("click", () => speakKorean(w.word));
+      setTimeout(() => playAudioKey(`${w.id}_w`), 150);
+      document.getElementById("audioPromptBtn").addEventListener("click", () => playAudioKey(`${w.id}_w`));
     }
 
     function handleAnswer(isCorrect) {
@@ -1320,7 +1327,7 @@
           <button class="btn btn-primary" id="nextQuizBtn">${quizState.idx + 1 < quizState.questions.length ? "다음 문제 →" : "결과 보기"}</button>
         </div>
       `;
-      document.getElementById("quizSpeakBtn").addEventListener("click", () => speakKorean(w.word));
+      document.getElementById("quizSpeakBtn").addEventListener("click", () => playAudioKey(`${w.id}_w`));
       document.getElementById("nextQuizBtn").addEventListener("click", () => {
         quizState.idx++;
         quizState.answered = false;
@@ -1464,7 +1471,7 @@
           if (rightIdx === matchState.selectedLeft) {
             matchState.matchedKeys[rightIdx] = true;
             matchState.selectedLeft = null;
-            speakKorean(`${pairs[rightIdx].left} ${pairs[rightIdx].right}`);
+            playAudioKey(`colloc_${state.currentDay}_${rightIdx}`);
             if (Object.keys(matchState.matchedKeys).length === pairs.length) {
               showToast("모든 연어 짝짓기 완료! 🎉");
             }
@@ -1635,7 +1642,7 @@
       });
     });
 
-    document.getElementById("readAllAudioBtn").addEventListener("click", () => speakKorean(reading.fullText));
+    document.getElementById("readAllAudioBtn").addEventListener("click", () => playAudioKey(`reading_${state.currentDay}`));
     document.getElementById("checkReadingBtn").addEventListener("click", () => {
       readingChecked = true;
       renderReadingMode(ws, data);
@@ -1678,7 +1685,7 @@
                     <span class="pos-tag">${escapeHtml(w.pos)}</span>
                     <span style="font-size:13px; color:var(--text-muted); margin-left:6px;">${escapeHtml(w.ko)} (${escapeHtml(w.en)})</span>
                   </div>
-                  <button class="icon-btn speak-word" data-text="${escapeHtml(w.word)}">🔊</button>
+                  <button class="icon-btn speak-word" data-audio="${w.id}_w">🔊</button>
                 </div>
                 <div style="font-size:12.5px; color:var(--text-light); margin-top:4px;">참고 예문: ${escapeHtml(w.ex)}</div>
                 <textarea class="writing-textarea" data-wid="${w.id}" placeholder="'${escapeHtml(w.word)}'을/를 넣어서 문장을 만들어 보세요...">${escapeHtml(state.writings[dayKey][w.id] || "")}</textarea>
@@ -1697,7 +1704,7 @@
     });
 
     ws.querySelectorAll(".speak-word").forEach((btn) =>
-      btn.addEventListener("click", () => speakKorean(btn.dataset.text))
+      btn.addEventListener("click", () => playAudioKey(btn.dataset.audio))
     );
 
     document.getElementById("rerollWordsBtn").addEventListener("click", () => {
@@ -1799,7 +1806,7 @@
         if (btn) btn.click();
       } else if (e.key.toLowerCase() === "a") {
         const card = fcState.list[fcState.index];
-        if (card) speakKorean(card.word);
+        if (card) playAudioKey(`${card.id}_w`);
       }
     });
   }
