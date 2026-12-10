@@ -10,6 +10,11 @@
       wordsUnit: "단어",
       streak: (n) => `🔥 ${n}일 연속`,
       srsShort: (n) => `🔔 복습 ${n}`,
+      bookmarksBtn: (n) => `⭐ 전체 북마크 모아보기 (${n})`,
+      bookmarksTitle: "⭐ 전체 북마크 모아보기",
+      bookmarksEmpty: "아직 북마크한 단어가 없습니다.",
+      bookmarksEmptySub: "단어장이나 플래시카드에서 ★ 버튼을 눌러 중요한 단어를 모아 보세요!",
+      bookmarksQuiz: "✍️ 북마크 단어만 퀴즈",
       phaseAll: "전체",
       phase1: "중급",
       phase2: "고급",
@@ -66,6 +71,11 @@
       wordsUnit: "words",
       streak: (n) => `🔥 ${n}-day streak`,
       srsShort: (n) => `🔔 Due ${n}`,
+      bookmarksBtn: (n) => `⭐ All Bookmarks (${n})`,
+      bookmarksTitle: "⭐ All Bookmarked Words",
+      bookmarksEmpty: "No bookmarked words yet.",
+      bookmarksEmptySub: "Click ★ on any word card to collect difficult words here!",
+      bookmarksQuiz: "✍️ Quiz Bookmarks",
       phaseAll: "All",
       phase1: "Interm.",
       phase2: "Adv.",
@@ -122,6 +132,11 @@
       wordsUnit: "сл.",
       streak: (n) => `🔥 ${n} дн. подряд`,
       srsShort: (n) => `🔔 Повтор ${n}`,
+      bookmarksBtn: (n) => `⭐ Все избранные (${n})`,
+      bookmarksTitle: "⭐ Все избранные слова",
+      bookmarksEmpty: "В избранном пока нет слов.",
+      bookmarksEmptySub: "Нажмите ★ на карточке слова, чтобы собрать трудные слова здесь!",
+      bookmarksQuiz: "✍️ Тест по избранным",
       phaseAll: "Все",
       phase1: "Средн.",
       phase2: "Продв.",
@@ -178,6 +193,11 @@
       wordsUnit: "сл.",
       streak: (n) => `🔥 ${n} дн. поспіль`,
       srsShort: (n) => `🔔 Повтор ${n}`,
+      bookmarksBtn: (n) => `⭐ Усі обрані (${n})`,
+      bookmarksTitle: "⭐ Усі обрані слова",
+      bookmarksEmpty: "В обраному поки що немає слів.",
+      bookmarksEmptySub: "Натисніть ★ на картці слова, щоб зібрати складні слова тут!",
+      bookmarksQuiz: "✍️ Тест за обраними",
       phaseAll: "Усі",
       phase1: "Середн.",
       phase2: "Висок.",
@@ -434,6 +454,7 @@
     const memCount = allWords.filter((w) => state.memorized[w.id]).length;
     const pct = allWords.length ? Math.round((memCount / allWords.length) * 100) : 0;
     const dueCount = getDueSrsWords("all").length;
+    const starCount = allWords.filter((w) => state.starred[w.id]).length;
 
     const brandSpan = document.querySelector(".brand span:first-child");
     if (brandSpan) brandSpan.textContent = t("brand");
@@ -446,6 +467,8 @@
     document.getElementById("overallBar").style.width = `${pct}%`;
     document.getElementById("streakPill").textContent = t("streak")(state.streak || 1);
     document.getElementById("srsQuickBtn").textContent = t("srsShort")(dueCount);
+    const bmBtn = document.getElementById("bookmarksQuickBtn");
+    if (bmBtn) bmBtn.textContent = t("bookmarksBtn")(starCount);
 
     const phaseMap = { all: t("phaseAll"), "1": t("phase1"), "2": t("phase2"), "3": t("phase3") };
     document.querySelectorAll("#phaseFilter .phase-btn").forEach((btn) => {
@@ -536,6 +559,10 @@
 
     if (state.mode === "srs") {
       renderSrsMode(ws);
+      return;
+    }
+    if (state.mode === "bookmarks") {
+      renderBookmarksMode(ws);
       return;
     }
 
@@ -808,6 +835,122 @@
         renderStudyMode(ws, data);
       });
     });
+  }
+
+  /* ==================== ALL BOOKMARKS MODE ==================== */
+  function renderBookmarksMode(ws) {
+    const allWords = getAllLoadedWords();
+    const starredWords = allWords.filter((w) => state.starred[w.id]);
+
+    ws.innerHTML = `
+      <div class="controls-bar">
+        <div>
+          <h2 style="font-size:19px;">${escapeHtml(t("bookmarksTitle"))} (${starredWords.length})</h2>
+        </div>
+        <div class="filter-group">
+          ${
+            starredWords.length >= 4
+              ? `<button class="btn btn-primary" id="bmQuizBtn">${escapeHtml(t("bookmarksQuiz"))}</button>`
+              : ""
+          }
+          ${
+            starredWords.length
+              ? `<button class="btn" id="bmAutoPlayBtn">${autoPlay.active ? escapeHtml(t("autoPlayStop")) : escapeHtml(t("autoPlayStart"))}</button>`
+              : ""
+          }
+        </div>
+      </div>
+
+      ${
+        starredWords.length === 0
+          ? `<div class="empty-state"><h3>${escapeHtml(t("bookmarksEmpty"))}</h3><p>${escapeHtml(t("bookmarksEmptySub"))}</p></div>`
+          : `<div class="word-grid">
+              ${starredWords
+                .map((w) => {
+                  const isMem = !!state.memorized[w.id];
+                  return `
+                    <article class="word-card ${isMem ? "memorized" : ""}">
+                      <div class="card-top">
+                        <div class="word-head">
+                          <span class="pos-tag" style="background:var(--primary-soft); color:var(--primary);">Day ${String(w._day).padStart(2, "0")}</span>
+                          <span class="word-text">${escapeHtml(w.word)}</span>
+                          <span class="pos-tag">${escapeHtml(w.pos)}</span>
+                        </div>
+                        <div class="card-actions">
+                          <button class="icon-btn speak-word" data-audio="${w.id}_w" title="발음 듣기">🔊</button>
+                          <button class="icon-btn toggle-star starred" data-id="${w.id}" title="북마크 해제">★</button>
+                          <button class="icon-btn toggle-mem ${isMem ? "checked" : ""}" data-id="${w.id}" title="암기 완료">✓</button>
+                        </div>
+                      </div>
+                      <div class="meanings">
+                        ${state.langs.ko ? `<div class="meaning-ko">${escapeHtml(w.ko)}</div>` : ""}
+                        ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(w.en)}</span></div>` : ""}
+                        ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(w.ru)}</span></div>` : ""}
+                        ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(w.uk)}</span></div>` : ""}
+                      </div>
+                      ${
+                        state.langs.ex
+                          ? `<div class="example-box">
+                               <span>${highlightWordInExample(w.ex, w.word)}</span>
+                               <button class="icon-btn speak-word" data-audio="${w.id}_ex" title="예문 듣기" style="flex-shrink:0;">▶</button>
+                             </div>`
+                          : ""
+                      }
+                    </article>
+                  `;
+                })
+                .join("")}
+            </div>`
+      }
+    `;
+
+    ws.querySelectorAll(".speak-word").forEach((btn) =>
+      btn.addEventListener("click", () => playAudioKey(btn.dataset.audio))
+    );
+    ws.querySelectorAll(".toggle-star").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.starred[btn.dataset.id] = false;
+        saveState();
+        renderSidebar();
+        renderBookmarksMode(ws);
+      })
+    );
+    ws.querySelectorAll(".toggle-mem").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        state.memorized[id] = !state.memorized[id];
+        saveState();
+        renderSidebar();
+        renderBookmarksMode(ws);
+      })
+    );
+
+    const bmPlayBtn = document.getElementById("bmAutoPlayBtn");
+    if (bmPlayBtn) {
+      bmPlayBtn.addEventListener("click", () => {
+        if (autoPlay.active) {
+          stopBackgroundTimers();
+          renderBookmarksMode(ws);
+        } else {
+          autoPlay.active = true;
+          autoPlay.idx = 0;
+          bmPlayBtn.textContent = t("autoPlayStop");
+          runAutoPlayStep(starredWords);
+        }
+      });
+    }
+
+    const bmQuizBtn = document.getElementById("bmQuizBtn");
+    if (bmQuizBtn) {
+      bmQuizBtn.addEventListener("click", () => {
+        stopBackgroundTimers();
+        state.mode = "quiz";
+        quizState.type = "mixed";
+        saveState();
+        renderTopbar();
+        startQuiz({ words: allWords }, starredWords);
+      });
+    }
   }
 
   /* ==================== 2. SRS SPACED REPETITION MODE ==================== */
@@ -1744,6 +1887,14 @@
       state.mode = "srs";
       srsState.scope = "all";
       srsState.queue = [];
+      saveState();
+      closeMobileSidebar();
+      renderAll();
+    });
+
+    document.getElementById("bookmarksQuickBtn").addEventListener("click", () => {
+      stopBackgroundTimers();
+      state.mode = "bookmarks";
       saveState();
       closeMobileSidebar();
       renderAll();
