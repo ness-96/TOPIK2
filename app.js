@@ -89,7 +89,31 @@
       writingTitle: "📝 오늘의 한 줄 쓰기 미션 (3문장)",
       writingDesc: "아래 3개 어휘를 활용해 자기만의 문장을 작성하고 선생님께 제출해 보세요.",
       writingReroll: "🎲 다른 단어 3개 뽑기",
-      writingCopy: "📋 작성 내용 복사"
+      writingCopy: "📋 작성 내용 복사",
+      secVocab: "📘 어휘 45일",
+      secGrammar: "📐 문법 26장",
+      grammarProgress: "문법 학습 진도",
+      grammarUnit: "문법",
+      grammarSearchPlaceholder: "문법·의미 검색 (예: -느라고, 이유)...",
+      gTabLearn: "📚 문법 학습",
+      gTabCompare: "⚖️ 유사 문법 비교",
+      gTabQuiz: "🎯 문법 퀴즈",
+      gBookmarksBtn: (n) => `⭐ 문법 북마크 모음 (${n})`,
+      gBookmarksTitle: "⭐ 북마크한 문법 모음",
+      gBookmarksEmpty: "아직 북마크한 문법이 없습니다.",
+      gBookmarksEmptySub: "문법 카드에서 ★ 버튼을 눌러 중요한 문법을 모아 보세요!",
+      bridgeLabel: "🔗 오늘의 추천 문법",
+      gFormTitle: "접속 형태",
+      gNoteTitle: "더 알아볼까요? (주의사항)",
+      gExTitle: "대표 예문",
+      gQuizCheck: "채점하기",
+      gQuizReset: "다시 풀기",
+      gQuizTypeBlank: "빈칸 채우기 (TOPIK 1~2번 유형)",
+      gQuizTypeSimilar: "비슷한 표현 고르기 (TOPIK 3~4번 유형)",
+      gChapterPrev: "← 이전 장",
+      gChapterNext: "다음 장 →",
+      gLearnedBtn: "✓ 학습 완료",
+      gUnlearnedBtn: "학습 완료 체크"
     },
     en: {
       brand: "TOPIK II Vocab Master",
@@ -154,7 +178,31 @@
       writingTitle: "📝 Daily Writing Mission (3 Sentences)",
       writingDesc: "Write 3 sentences using the words below and copy them to share with your teacher.",
       writingReroll: "🎲 Pick 3 New Words",
-      writingCopy: "📋 Copy Answers"
+      writingCopy: "📋 Copy Answers",
+      secVocab: "📘 Vocab 45d",
+      secGrammar: "📐 Grammar 26",
+      grammarProgress: "Grammar Progress",
+      grammarUnit: " items",
+      grammarSearchPlaceholder: "Search grammar or meaning...",
+      gTabLearn: "📚 Grammar Study",
+      gTabCompare: "⚖️ Compare Similar",
+      gTabQuiz: "🎯 Grammar Quiz",
+      gBookmarksBtn: (n) => `⭐ Grammar Bookmarks (${n})`,
+      gBookmarksTitle: "⭐ Bookmarked Grammar",
+      gBookmarksEmpty: "No bookmarked grammar points yet.",
+      gBookmarksEmptySub: "Click ★ on any grammar card to collect key patterns here!",
+      bridgeLabel: "🔗 Today's Grammar",
+      gFormTitle: "Conjugation / Form",
+      gNoteTitle: "Key Notes & Cautions",
+      gExTitle: "Example Sentences",
+      gQuizCheck: "Check Answers",
+      gQuizReset: "Try Again",
+      gQuizTypeBlank: "Fill in the Blank (TOPIK #1–2)",
+      gQuizTypeSimilar: "Similar Expression (TOPIK #3–4)",
+      gChapterPrev: "← Prev Chapter",
+      gChapterNext: "Next Chapter →",
+      gLearnedBtn: "✓ Learned",
+      gUnlearnedBtn: "Mark Learned"
     },
     ru: {
       brand: "TOPIK II Словарь",
@@ -219,7 +267,31 @@
       writingTitle: "📝 Письменное задание (3 предложения)",
       writingDesc: "Составьте 3 предложения со словами ниже и скопируйте для проверки.",
       writingReroll: "🎲 Другие 3 слова",
-      writingCopy: "📋 Копировать"
+      writingCopy: "📋 Копировать",
+      secVocab: "📘 Словарь 45д",
+      secGrammar: "📐 Грамматика",
+      grammarProgress: "Прогресс грамматики",
+      grammarUnit: " тем",
+      grammarSearchPlaceholder: "Поиск грамматики (напр. -느라고)...",
+      gTabLearn: "📚 Изучение",
+      gTabCompare: "⚖️ Сравнение",
+      gTabQuiz: "🎯 Тест TOPIK",
+      gBookmarksBtn: (n) => `⭐ Избранная грамматика (${n})`,
+      gBookmarksTitle: "⭐ Избранная грамматика",
+      gBookmarksEmpty: "В избранном пока нет грамматики.",
+      gBookmarksEmptySub: "Нажмите ★ на карточке грамматики, чтобы сохранить её здесь!",
+      bridgeLabel: "🔗 Грамматика дня",
+      gFormTitle: "Присоединение / Формы",
+      gNoteTitle: "Важные примечания",
+      gExTitle: "Примеры употребления",
+      gQuizCheck: "Проверить",
+      gQuizReset: "Сбросить",
+      gQuizTypeBlank: "Заполнить пропуск (TOPIK №1–2)",
+      gQuizTypeSimilar: "Синонимичное выражение (TOPIK №3–4)",
+      gChapterPrev: "← Пред. глава",
+      gChapterNext: "След. глава →",
+      gLearnedBtn: "✓ Изучено",
+      gUnlearnedBtn: "Отметить изученным"
     },
     uk: {
       brand: "TOPIK II Словник",
@@ -284,19 +356,48 @@
       writingTitle: "📝 Письмове завдання (3 речення)",
       writingDesc: "Складіть 3 речення зі словами нижче та скопіюйте для перевірки викладачем.",
       writingReroll: "🎲 Інші 3 слова",
-      writingCopy: "📋 Копіювати"
+      writingCopy: "📋 Копіювати",
+      secVocab: "📘 Словник 45д",
+      secGrammar: "📐 Граматика",
+      grammarProgress: "Прогрес граматики",
+      grammarUnit: " тем",
+      grammarSearchPlaceholder: "Пошук граматики (напр. -느라고)...",
+      gTabLearn: "📚 Вивчення",
+      gTabCompare: "⚖️ Порівняння",
+      gTabQuiz: "🎯 Тест TOPIK",
+      gBookmarksBtn: (n) => `⭐ Обрана граматика (${n})`,
+      gBookmarksTitle: "⭐ Обрана граматика",
+      gBookmarksEmpty: "В обраному поки немає граматики.",
+      gBookmarksEmptySub: "Натисніть ★ на картці граматики, щоб зберегти її тут!",
+      bridgeLabel: "🔗 Граматика дня",
+      gFormTitle: "Приєднання / Форми",
+      gNoteTitle: "Важливі примітки",
+      gExTitle: "Приклади вживання",
+      gQuizCheck: "Перевірити",
+      gQuizReset: "Скинути",
+      gQuizTypeBlank: "Заповнити пропуск (TOPIK №1–2)",
+      gQuizTypeSimilar: "Синонімічний вираз (TOPIK №3–4)",
+      gChapterPrev: "← Попер. розділ",
+      gChapterNext: "Наст. розділ →",
+      gLearnedBtn: "✓ Вивчено",
+      gUnlearnedBtn: "Позначити вивченим"
     }
   };
 
   const defaultState = {
+    section: "vocab", // "vocab" | "grammar"
     currentDay: 1,
+    currentChapter: 1,
     mode: "study",
+    grammarMode: "learn", // "learn" | "compare" | "quiz" | "bookmarks"
     phaseFilter: "all",
     uiLang: "ko",
     theme: "light",
     langs: { ko: true, en: true, ru: true, uk: true, ex: true },
     memorized: {},
     starred: {},
+    grammarMemorized: {},
+    grammarStarred: {},
     srs: {}, // { wordId: { nextDue: ms, interval: days, reps: n } }
     writings: {},
     quizBest: {},
@@ -333,6 +434,9 @@
   let writingWords = [];
   let autoPlay = { active: false, idx: 0, withEx: true, timerId: null };
   let currentAudio = null;
+  let grammarSearch = "";
+  let grammarJumpId = null;
+  let gQuizState = { answers: {}, checked: false };
 
   function stopAudio() {
     if (currentAudio) {
@@ -373,7 +477,9 @@
         ...defaultState,
         ...saved,
         langs: { ...defaultState.langs, ...(saved.langs || {}) },
-        srs: saved.srs || {}
+        srs: saved.srs || {},
+        grammarMemorized: saved.grammarMemorized || {},
+        grammarStarred: saved.grammarStarred || {}
       };
     } catch {
       return JSON.parse(JSON.stringify(defaultState));
@@ -446,6 +552,32 @@
     );
   }
 
+  function getGrammarChapters() {
+    return (window.TOPIK_GRAMMAR_DATA && window.TOPIK_GRAMMAR_DATA.chapters) || [];
+  }
+
+  function getAllGrammarItems() {
+    return getGrammarChapters().flatMap((ch) =>
+      ch.items.map((it) => ({ ...it, _chapter: ch }))
+    );
+  }
+
+  function getGrammarForDay(day) {
+    return getAllGrammarItems().filter((it) => it.day === Number(day));
+  }
+
+  function jumpToGrammar(chapterId, itemId) {
+    stopBackgroundTimers();
+    state.section = "grammar";
+    state.currentChapter = Number(chapterId);
+    state.grammarMode = "learn";
+    grammarJumpId = itemId || null;
+    gQuizState = { answers: {}, checked: false };
+    saveState();
+    closeMobileSidebar();
+    renderAll();
+  }
+
   function getDueSrsWords(scope = "all") {
     const now = Date.now();
     const pool =
@@ -491,24 +623,65 @@
   }
 
   function renderSidebar() {
+    const isGrammar = state.section === "grammar";
+
+    const brandSpan = document.querySelector(".brand span:first-child");
+    if (brandSpan) brandSpan.textContent = t("brand");
+    const brandBadge = document.querySelector(".brand-badge");
+    if (brandBadge) brandBadge.textContent = isGrammar ? "93" : t("daysBadge");
+
+    const secVocabBtn = document.getElementById("secVocabBtn");
+    const secGrammarBtn = document.getElementById("secGrammarBtn");
+    if (secVocabBtn) {
+      secVocabBtn.textContent = t("secVocab");
+      secVocabBtn.classList.toggle("active", !isGrammar);
+    }
+    if (secGrammarBtn) {
+      secGrammarBtn.textContent = t("secGrammar");
+      secGrammarBtn.classList.toggle("active", isGrammar);
+    }
+
+    const phaseFilterEl = document.getElementById("phaseFilter");
+    const gSearchWrap = document.getElementById("grammarSidebarSearchWrap");
+    const gSearchInput = document.getElementById("grammarSidebarSearch");
+    if (phaseFilterEl) phaseFilterEl.style.display = isGrammar ? "none" : "flex";
+    if (gSearchWrap) gSearchWrap.style.display = isGrammar ? "block" : "none";
+    if (gSearchInput) gSearchInput.placeholder = t("grammarSearchPlaceholder");
+
+    const progLabel = document.querySelector(".overall-progress .progress-row span:first-child");
+    const srsBtn = document.getElementById("srsQuickBtn");
+    const bmBtn = document.getElementById("bookmarksQuickBtn");
+    document.getElementById("streakPill").textContent = t("streak")(state.streak || 1);
+
+    if (isGrammar) {
+      const allG = getAllGrammarItems();
+      const memG = allG.filter((g) => state.grammarMemorized[g.id]).length;
+      const pctG = allG.length ? Math.round((memG / allG.length) * 100) : 0;
+      const starG = allG.filter((g) => state.grammarStarred[g.id]).length;
+
+      if (progLabel) progLabel.textContent = t("grammarProgress");
+      document.getElementById("overallStats").textContent = `${memG} / ${allG.length}${t("grammarUnit")} (${pctG}%)`;
+      document.getElementById("overallBar").style.width = `${pctG}%`;
+      if (srsBtn) srsBtn.style.display = "none";
+      if (bmBtn) bmBtn.textContent = t("gBookmarksBtn")(starG);
+
+      renderGrammarSidebarList();
+      return;
+    }
+
     const allWords = getAllLoadedWords();
     const memCount = allWords.filter((w) => state.memorized[w.id]).length;
     const pct = allWords.length ? Math.round((memCount / allWords.length) * 100) : 0;
     const dueCount = getDueSrsWords("all").length;
     const starCount = allWords.filter((w) => state.starred[w.id]).length;
 
-    const brandSpan = document.querySelector(".brand span:first-child");
-    if (brandSpan) brandSpan.textContent = t("brand");
-    const brandBadge = document.querySelector(".brand-badge");
-    if (brandBadge) brandBadge.textContent = t("daysBadge");
-    const progLabel = document.querySelector(".overall-progress .progress-row span:first-child");
     if (progLabel) progLabel.textContent = t("overallProgress");
-
     document.getElementById("overallStats").textContent = `${memCount} / ${allWords.length}${t("wordsUnit")} (${pct}%)`;
     document.getElementById("overallBar").style.width = `${pct}%`;
-    document.getElementById("streakPill").textContent = t("streak")(state.streak || 1);
-    document.getElementById("srsQuickBtn").textContent = t("srsShort")(dueCount);
-    const bmBtn = document.getElementById("bookmarksQuickBtn");
+    if (srsBtn) {
+      srsBtn.style.display = "";
+      srsBtn.textContent = t("srsShort")(dueCount);
+    }
     if (bmBtn) bmBtn.textContent = t("bookmarksBtn")(starCount);
 
     const phaseMap = { all: t("phaseAll"), "1": t("phase1"), "2": t("phase2"), "3": t("phase3") };
@@ -566,13 +739,108 @@
     });
   }
 
-  function renderTopbar() {
-    const meta = window.TOPIK_CURRICULUM.find((c) => c.day === state.currentDay);
-    document.getElementById("currentDayTitle").textContent =
-      `Day ${String(meta.day).padStart(2, "0")}. ${meta.title}`;
-    document.getElementById("currentLevelTag").textContent = meta.level;
+  function renderGrammarSidebarList() {
+    const listEl = document.getElementById("dayList");
+    if (!listEl) return;
+    const lang = state.uiLang || "ko";
+    const q = grammarSearch.trim().normalize("NFC").toLowerCase();
 
-    const curOpt = UI_LANG_OPTIONS.find((o) => o.code === (state.uiLang || "ko")) || UI_LANG_OPTIONS[0];
+    if (q) {
+      const matched = getAllGrammarItems().filter((it) => {
+        const chTitle = (it._chapter.title.ko + " " + it._chapter.title.en + " " + it._chapter.title.ru + " " + it._chapter.title.uk).normalize("NFC").toLowerCase();
+        return (
+          it.pattern.normalize("NFC").toLowerCase().includes(q) ||
+          it.meaning.ko.normalize("NFC").toLowerCase().includes(q) ||
+          it.meaning.en.toLowerCase().includes(q) ||
+          it.meaning.ru.toLowerCase().includes(q) ||
+          it.meaning.uk.toLowerCase().includes(q) ||
+          chTitle.includes(q)
+        );
+      });
+
+      if (!matched.length) {
+        listEl.innerHTML = `<div style="padding:18px 12px; font-size:12.5px; color:var(--text-light); text-align:center;">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matched
+        .map((it) => {
+          const isDone = !!state.grammarMemorized[it.id];
+          return `
+            <button class="day-item ${it.chapterId === state.currentChapter && grammarJumpId === it.id ? "active" : ""}" data-gch="${it.chapterId}" data-gid="${it.id}">
+              <div class="day-meta">
+                <span class="day-num">Ch.${String(it.chapterId).padStart(2, "0")} · Day ${String(it.day).padStart(2, "0")}</span>
+                <span class="day-title">${escapeHtml(it.pattern)}</span>
+              </div>
+              <span class="day-pill ${isDone ? "done" : ""}">${isDone ? "✓" : it.level}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll(".day-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          jumpToGrammar(btn.dataset.gch, btn.dataset.gid);
+        });
+      });
+      return;
+    }
+
+    const chapters = getGrammarChapters();
+    listEl.innerHTML = chapters
+      .map((ch) => {
+        const isActive = ch.id === state.currentChapter && state.grammarMode !== "bookmarks";
+        const doneCount = ch.items.filter((it) => state.grammarMemorized[it.id]).length;
+        const isDone = doneCount === ch.items.length;
+        const displayTitle = ch.title[lang] || ch.title.ko;
+        return `
+          <button class="day-item ${isActive ? "active" : ""}" data-chapter="${ch.id}">
+            <div class="day-meta">
+              <span class="day-num">Ch.${String(ch.id).padStart(2, "0")}${lang !== "ko" ? ` · ${escapeHtml(ch.title.ko)}` : ""}</span>
+              <span class="day-title ${lang === "ru" || lang === "uk" ? "cyrillic" : ""}">${escapeHtml(displayTitle)}</span>
+            </div>
+            <span class="day-pill ${isDone ? "done" : ""}">${doneCount}/${ch.items.length}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".day-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopBackgroundTimers();
+        state.currentChapter = Number(btn.dataset.chapter);
+        if (state.grammarMode === "bookmarks") state.grammarMode = "learn";
+        grammarJumpId = null;
+        gQuizState = { answers: {}, checked: false };
+        saveState();
+        closeMobileSidebar();
+        renderAll();
+      });
+    });
+  }
+
+  function renderTopbar() {
+    const isGrammar = state.section === "grammar";
+    const lang = state.uiLang || "ko";
+
+    if (isGrammar) {
+      const ch = getGrammarChapters().find((c) => c.id === state.currentChapter) || getGrammarChapters()[0];
+      if (state.grammarMode === "bookmarks") {
+        document.getElementById("currentDayTitle").textContent = t("gBookmarksTitle");
+        document.getElementById("currentLevelTag").textContent = "TOPIK 3~4급";
+      } else if (ch) {
+        const titleTxt = lang === "ko" ? ch.title.ko : `${ch.title.ko} · ${ch.title[lang] || ""}`;
+        document.getElementById("currentDayTitle").textContent = `${String(ch.id).padStart(2, "0")}장. ${titleTxt}`;
+        document.getElementById("currentLevelTag").textContent = "TOPIK 3~4급";
+      }
+    } else {
+      const meta = window.TOPIK_CURRICULUM.find((c) => c.day === state.currentDay);
+      document.getElementById("currentDayTitle").textContent =
+        `Day ${String(meta.day).padStart(2, "0")}. ${meta.title}`;
+      document.getElementById("currentLevelTag").textContent = meta.level;
+    }
+
+    const curOpt = UI_LANG_OPTIONS.find((o) => o.code === lang) || UI_LANG_OPTIONS[0];
     const uiLangBtn = document.getElementById("uiLangBtn");
     if (uiLangBtn) {
       uiLangBtn.innerHTML = `${curOpt.flag}<span>${curOpt.label}</span><span style="font-size:10px; opacity:0.65;">▾</span>`;
@@ -599,25 +867,47 @@
       themeBtn.textContent = state.theme === "dark" ? t("themeToLight") : t("themeToDark");
     }
 
-    const dueCount = getDueSrsWords("all").length;
-    const tabLabels = {
-      study: t("tabStudy"),
-      srs: `${t("tabSrs")} <span class="tab-badge" id="srsTabBadge">${dueCount}</span>`,
-      flashcard: t("tabFlashcard"),
-      quiz: t("tabQuiz"),
-      match: t("tabMatch"),
-      reading: t("tabReading"),
-      exam: t("tabExam"),
-      writing: t("tabWriting")
-    };
-    document.querySelectorAll("#modeTabs .mode-tab").forEach((tab) => {
-      tab.innerHTML = tabLabels[tab.dataset.mode] || tab.innerHTML;
-      tab.classList.toggle("active", tab.dataset.mode === state.mode);
-    });
+    const modeTabsEl = document.getElementById("modeTabs");
+    const grammarTabsEl = document.getElementById("grammarTabs");
+    if (modeTabsEl) modeTabsEl.style.display = isGrammar ? "none" : "flex";
+    if (grammarTabsEl) grammarTabsEl.style.display = isGrammar ? "flex" : "none";
+
+    if (isGrammar) {
+      const gTabLabels = {
+        learn: t("gTabLearn"),
+        compare: t("gTabCompare"),
+        quiz: t("gTabQuiz")
+      };
+      document.querySelectorAll("#grammarTabs .mode-tab").forEach((tab) => {
+        tab.textContent = gTabLabels[tab.dataset.gmode] || tab.textContent;
+        tab.classList.toggle("active", tab.dataset.gmode === state.grammarMode);
+      });
+    } else {
+      const dueCount = getDueSrsWords("all").length;
+      const tabLabels = {
+        study: t("tabStudy"),
+        srs: `${t("tabSrs")} <span class="tab-badge" id="srsTabBadge">${dueCount}</span>`,
+        flashcard: t("tabFlashcard"),
+        quiz: t("tabQuiz"),
+        match: t("tabMatch"),
+        reading: t("tabReading"),
+        exam: t("tabExam"),
+        writing: t("tabWriting")
+      };
+      document.querySelectorAll("#modeTabs .mode-tab").forEach((tab) => {
+        tab.innerHTML = tabLabels[tab.dataset.mode] || tab.innerHTML;
+        tab.classList.toggle("active", tab.dataset.mode === state.mode);
+      });
+    }
   }
 
   function renderWorkspace() {
     const ws = document.getElementById("workspace");
+    if (state.section === "grammar") {
+      renderGrammarWorkspace(ws);
+      return;
+    }
+
     const data = getDayData(state.currentDay);
 
     if (state.mode === "srs") {
@@ -712,7 +1002,24 @@
       );
     });
 
+    const todayGrammars = getGrammarForDay(state.currentDay);
+    const bridgeHtml = todayGrammars.length
+      ? `
+        <div class="day-grammar-bridge">
+          <div class="bridge-label">${escapeHtml(t("bridgeLabel"))} (Day ${String(state.currentDay).padStart(2, "0")})</div>
+          <div class="bridge-chips">
+            ${todayGrammars
+              .map(
+                (g) => `<button class="bridge-chip" data-gch="${g.chapterId}" data-gid="${g.id}">${escapeHtml(g.pattern)} ${state.grammarMemorized[g.id] ? "✓" : "→"}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      : "";
+
     ws.innerHTML = `
+      ${bridgeHtml}
       <div class="autoplay-bar">
         <div class="autoplay-info">
           <span>🎧</span>
@@ -782,6 +1089,12 @@
           : ""
       }
     `;
+
+    ws.querySelectorAll(".bridge-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        jumpToGrammar(chip.dataset.gch, chip.dataset.gid);
+      });
+    });
 
     function getFilteredWords() {
       const q = searchQuery.trim().normalize("NFC").toLowerCase();
@@ -2211,6 +2524,454 @@
     });
   }
 
+  /* ==================== GRAMMAR SECTION ==================== */
+  function renderGrammarWorkspace(ws) {
+    const chapters = getGrammarChapters();
+    if (!chapters.length) {
+      ws.innerHTML = `<div class="empty-state"><h3>문법 데이터를 불러오지 못했습니다.</h3></div>`;
+      return;
+    }
+
+    if (state.grammarMode === "bookmarks") {
+      renderGrammarBookmarks(ws);
+      return;
+    }
+
+    const ch = chapters.find((c) => c.id === state.currentChapter) || chapters[0];
+    if (state.grammarMode === "compare") renderGrammarCompare(ws, ch);
+    else if (state.grammarMode === "quiz") renderGrammarQuiz(ws, ch);
+    else renderGrammarLearn(ws, ch);
+  }
+
+  function renderGrammarLangBar() {
+    return `
+      <div class="study-lang-bar" id="grammarLangBar">
+        <span class="lang-label">${escapeHtml(t("cardLangLabel"))}</span>
+        <button class="lang-chip ${state.langs.ko ? "active" : ""}" data-glang="ko">${escapeHtml(t("langKo"))}</button>
+        <button class="lang-chip ${state.langs.en ? "active" : ""}" data-glang="en">EN</button>
+        <button class="lang-chip ${state.langs.ru ? "active" : ""}" data-glang="ru">RU</button>
+        <button class="lang-chip ${state.langs.uk ? "active" : ""}" data-glang="uk">UK</button>
+      </div>
+    `;
+  }
+
+  function bindGrammarLangBar(ws) {
+    ws.querySelectorAll("#grammarLangBar .lang-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const k = chip.dataset.glang;
+        state.langs[k] = !state.langs[k];
+        saveState();
+        renderWorkspace();
+      });
+    });
+  }
+
+  function renderGrammarLearn(ws, ch) {
+    const lang = state.uiLang || "ko";
+    const chapters = getGrammarChapters();
+    const doneCount = ch.items.filter((it) => state.grammarMemorized[it.id]).length;
+    const isCyr = lang === "ru" || lang === "uk";
+
+    ws.innerHTML = `
+      <div class="grammar-wrap">
+        ${renderGrammarLangBar()}
+
+        <section class="grammar-hero">
+          <div class="grammar-hero-top">
+            <div>
+              <h2>${String(ch.id).padStart(2, "0")}장. ${escapeHtml(ch.title.ko)}</h2>
+              ${lang !== "ko" ? `<div class="${isCyr ? "cyrillic" : ""}" style="font-size:15px; font-weight:700; color:var(--primary); margin-bottom:6px;">${escapeHtml(ch.title[lang] || "")}</div>` : ""}
+              <p class="${isCyr ? "cyrillic" : ""}">${escapeHtml(ch.summary[lang] || ch.summary.ko)}</p>
+            </div>
+            <span class="day-pill ${doneCount === ch.items.length ? "done" : ""}" style="font-size:13px; padding:5px 12px;">
+              ${doneCount} / ${ch.items.length}
+            </span>
+          </div>
+        </section>
+
+        ${ch.items
+          .map((it) => {
+            const isLearned = !!state.grammarMemorized[it.id];
+            const isStarred = !!state.grammarStarred[it.id];
+            const isJump = grammarJumpId === it.id;
+            const noteText = it.note[lang] || it.note.ko;
+            return `
+              <article class="grammar-card ${isLearned ? "learned" : ""} ${isJump ? "highlight-jump" : ""}" id="gcard_${it.id}">
+                <div class="grammar-card-head">
+                  <div class="grammar-pattern-row">
+                    <span class="grammar-num">${escapeHtml(it.num)}</span>
+                    <span class="grammar-pattern">${escapeHtml(it.pattern)}</span>
+                    <span class="pos-tag">${escapeHtml(it.level)}</span>
+                    <button class="grammar-day-badge" data-jumpday="${it.day}" title="어휘 Day ${it.day}로 이동">Day ${String(it.day).padStart(2, "0")}</button>
+                  </div>
+                  <div class="grammar-actions">
+                    <button class="icon-btn g-star-btn ${isStarred ? "starred" : ""}" data-gid="${it.id}" title="북마크">★</button>
+                    <button class="btn ${isLearned ? "btn-primary" : ""}" data-glearn="${it.id}" style="padding:6px 12px; font-size:12.5px;">
+                      ${escapeHtml(isLearned ? t("gLearnedBtn") : t("gUnlearnedBtn"))}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grammar-meanings">
+                  ${state.langs.ko ? `<div class="meaning-ko">${escapeHtml(it.meaning.ko)}</div>` : ""}
+                  ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(it.meaning.en)}</span></div>` : ""}
+                  ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(it.meaning.ru)}</span></div>` : ""}
+                  ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(it.meaning.uk)}</span></div>` : ""}
+                </div>
+
+                <div class="grammar-sub-title">${escapeHtml(t("gFormTitle"))}</div>
+                <table class="form-table">
+                  <thead>
+                    <tr>
+                      <th style="width:28%;">구분</th>
+                      <th style="width:30%;">형태</th>
+                      <th>예시</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${it.form
+                      .map(
+                        (f) => `
+                          <tr>
+                            <td>${escapeHtml(f.pos)}</td>
+                            <td class="form-rule">${escapeHtml(f.rule)}</td>
+                            <td>${escapeHtml(f.ex)}</td>
+                          </tr>
+                        `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+
+                <div class="grammar-note">
+                  <strong style="display:block; margin-bottom:4px;">💡 ${escapeHtml(t("gNoteTitle"))}</strong>
+                  <div class="${isCyr ? "cyrillic" : ""}">${escapeHtml(noteText)}</div>
+                  ${lang !== "ko" ? `<div style="margin-top:4px; font-size:12px; color:var(--text-muted);">${escapeHtml(it.note.ko)}</div>` : ""}
+                </div>
+
+                <div class="grammar-sub-title">${escapeHtml(t("gExTitle"))}</div>
+                <div class="grammar-ex-list">
+                  ${it.examples
+                    .map(
+                      (ex) => `
+                        <div class="grammar-ex-item">
+                          <div class="grammar-ex-ko">• ${escapeHtml(ex.ko)}</div>
+                          <div class="grammar-ex-trans">
+                            ${state.langs.en ? `<div><span class="lang-tag en">EN</span> ${escapeHtml(ex.en)}</div>` : ""}
+                            ${state.langs.ru ? `<div class="cyrillic"><span class="lang-tag ru">RU</span> ${escapeHtml(ex.ru)}</div>` : ""}
+                            ${state.langs.uk ? `<div class="cyrillic"><span class="lang-tag uk">UK</span> ${escapeHtml(ex.uk)}</div>` : ""}
+                          </div>
+                        </div>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </article>
+            `;
+          })
+          .join("")}
+
+        <div style="display:flex; justify-content:space-between; gap:10px; margin-top:6px;">
+          <button class="btn" id="gPrevChBtn" ${ch.id <= 1 ? "disabled" : ""}>${escapeHtml(t("gChapterPrev"))}</button>
+          <button class="btn btn-primary" id="gGoQuizBtn">${escapeHtml(t("gTabQuiz"))} →</button>
+          <button class="btn" id="gNextChBtn" ${ch.id >= chapters.length ? "disabled" : ""}>${escapeHtml(t("gChapterNext"))}</button>
+        </div>
+      </div>
+    `;
+
+    bindGrammarLangBar(ws);
+
+    ws.querySelectorAll(".g-star-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.gid;
+        state.grammarStarred[id] = !state.grammarStarred[id];
+        if (!state.grammarStarred[id]) delete state.grammarStarred[id];
+        saveState();
+        renderSidebar();
+        renderWorkspace();
+      });
+    });
+
+    ws.querySelectorAll("[data-glearn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.glearn;
+        state.grammarMemorized[id] = !state.grammarMemorized[id];
+        if (!state.grammarMemorized[id]) delete state.grammarMemorized[id];
+        saveState();
+        renderSidebar();
+        renderWorkspace();
+      });
+    });
+
+    ws.querySelectorAll("[data-jumpday]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.section = "vocab";
+        state.currentDay = Number(btn.dataset.jumpday);
+        state.mode = "study";
+        saveState();
+        renderAll();
+      });
+    });
+
+    const prevBtn = document.getElementById("gPrevChBtn");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (ch.id > 1) {
+          state.currentChapter = ch.id - 1;
+          grammarJumpId = null;
+          gQuizState = { answers: {}, checked: false };
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+    const nextBtn = document.getElementById("gNextChBtn");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (ch.id < chapters.length) {
+          state.currentChapter = ch.id + 1;
+          grammarJumpId = null;
+          gQuizState = { answers: {}, checked: false };
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+    const goQuizBtn = document.getElementById("gGoQuizBtn");
+    if (goQuizBtn) {
+      goQuizBtn.addEventListener("click", () => {
+        state.grammarMode = "quiz";
+        gQuizState = { answers: {}, checked: false };
+        saveState();
+        renderTopbar();
+        renderWorkspace();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    if (grammarJumpId) {
+      const targetEl = document.getElementById(`gcard_${grammarJumpId}`);
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 60);
+      }
+    }
+  }
+
+  function renderGrammarCompare(ws, ch) {
+    const lang = state.uiLang || "ko";
+    const isCyr = lang === "ru" || lang === "uk";
+    const cmp = ch.compare;
+
+    ws.innerHTML = `
+      <div class="grammar-wrap">
+        <section class="grammar-hero">
+          <h2>⚖️ ${escapeHtml(cmp.title[lang] || cmp.title.ko)}</h2>
+          ${lang !== "ko" ? `<p style="margin-top:4px;">${escapeHtml(cmp.title.ko)}</p>` : ""}
+        </section>
+
+        <div class="compare-grid">
+          ${cmp.points
+            .map(
+              (pt) => `
+                <div class="compare-item">
+                  <div class="compare-pattern">${escapeHtml(pt.pattern)}</div>
+                  <div class="compare-desc ${isCyr ? "cyrillic" : ""}">${escapeHtml(pt[lang] || pt.ko)}</div>
+                  ${lang !== "ko" ? `<div style="margin-top:8px; font-size:12.5px; color:var(--text-muted); border-top:1px dashed var(--border); padding-top:8px;">${escapeHtml(pt.ko)}</div>` : ""}
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button class="btn" id="cmpBackLearn">${escapeHtml(t("gTabLearn"))}</button>
+          <button class="btn btn-primary" id="cmpGoQuiz">${escapeHtml(t("gTabQuiz"))} →</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("cmpBackLearn").addEventListener("click", () => {
+      state.grammarMode = "learn";
+      saveState();
+      renderTopbar();
+      renderWorkspace();
+    });
+    document.getElementById("cmpGoQuiz").addEventListener("click", () => {
+      state.grammarMode = "quiz";
+      gQuizState = { answers: {}, checked: false };
+      saveState();
+      renderTopbar();
+      renderWorkspace();
+    });
+  }
+
+  function renderGrammarQuiz(ws, ch) {
+    const lang = state.uiLang || "ko";
+    const isCyr = lang === "ru" || lang === "uk";
+    const quizzes = ch.quizzes || [];
+    let correctCount = 0;
+    if (gQuizState.checked) {
+      quizzes.forEach((q, idx) => {
+        if (gQuizState.answers[idx] === q.answer) correctCount++;
+      });
+    }
+
+    ws.innerHTML = `
+      <div class="exam-wrap">
+        <section class="grammar-hero">
+          <div class="grammar-hero-top">
+            <div>
+              <h2>🎯 ${String(ch.id).padStart(2, "0")}장. ${escapeHtml(ch.title.ko)}</h2>
+              <p class="${isCyr ? "cyrillic" : ""}">${escapeHtml(ch.title[lang] || ch.title.ko)} — TOPIK II</p>
+            </div>
+            ${
+              gQuizState.checked
+                ? `<span class="day-pill ${correctCount === quizzes.length ? "done" : ""}" style="font-size:14px; padding:6px 14px;">${correctCount} / ${quizzes.length}</span>`
+                : ""
+            }
+          </div>
+        </section>
+
+        ${quizzes
+          .map((q, idx) => {
+            const picked = gQuizState.answers[idx];
+            const typeLabel = q.type === "similar" ? t("gQuizTypeSimilar") : t("gQuizTypeBlank");
+            return `
+              <div class="exam-item">
+                <div class="exam-head">
+                  <span class="exam-qnum">Q${idx + 1}.</span>
+                  <span class="pos-tag">${escapeHtml(typeLabel)}</span>
+                </div>
+                <div class="exam-passage">${q.q}</div>
+                <div class="gquiz-opt-list">
+                  ${q.options
+                    .map((opt, oi) => {
+                      let cls = "gquiz-opt";
+                      if (gQuizState.checked) {
+                        if (oi === q.answer) cls += " correct";
+                        else if (picked === oi) cls += " wrong";
+                      } else if (picked === oi) {
+                        cls += " selected";
+                      }
+                      return `<button class="${cls}" data-gq="${idx}" data-go="${oi}" ${gQuizState.checked ? "disabled" : ""}>${oi + 1}. ${escapeHtml(opt)}</button>`;
+                    })
+                    .join("")}
+                </div>
+                ${
+                  gQuizState.checked
+                    ? `
+                      <div class="exam-explain">
+                        <strong style="color:${picked === q.answer ? "var(--success)" : "var(--danger)"};">
+                          ${picked === q.answer ? "✓ 정답입니다!" : `✕ 정답: ${q.answer + 1}. ${escapeHtml(q.options[q.answer])}`}
+                        </strong>
+                        <div class="${isCyr ? "cyrillic" : ""}">${escapeHtml(q.explain[lang] || q.explain.ko)}</div>
+                        ${lang !== "ko" ? `<div style="color:var(--text-muted); font-size:12px;">${escapeHtml(q.explain.ko)}</div>` : ""}
+                      </div>
+                    `
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("")}
+
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:4px;">
+          ${
+            !gQuizState.checked
+              ? `<button class="btn btn-primary" id="checkGQuizBtn">${escapeHtml(t("gQuizCheck"))}</button>`
+              : `<button class="btn btn-primary" id="resetGQuizBtn">${escapeHtml(t("gQuizReset"))}</button>`
+          }
+        </div>
+      </div>
+    `;
+
+    ws.querySelectorAll(".gquiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (gQuizState.checked) return;
+        gQuizState.answers[Number(btn.dataset.gq)] = Number(btn.dataset.go);
+        renderGrammarQuiz(ws, ch);
+      });
+    });
+
+    const checkBtn = document.getElementById("checkGQuizBtn");
+    if (checkBtn) {
+      checkBtn.addEventListener("click", () => {
+        gQuizState.checked = true;
+        renderGrammarQuiz(ws, ch);
+      });
+    }
+    const resetBtn = document.getElementById("resetGQuizBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        gQuizState = { answers: {}, checked: false };
+        renderGrammarQuiz(ws, ch);
+      });
+    }
+  }
+
+  function renderGrammarBookmarks(ws) {
+    const lang = state.uiLang || "ko";
+    const isCyr = lang === "ru" || lang === "uk";
+    const starred = getAllGrammarItems().filter((it) => state.grammarStarred[it.id]);
+
+    if (!starred.length) {
+      ws.innerHTML = `
+        <div class="empty-state">
+          <h3>${escapeHtml(t("gBookmarksEmpty"))}</h3>
+          <p>${escapeHtml(t("gBookmarksEmptySub"))}</p>
+        </div>
+      `;
+      return;
+    }
+
+    ws.innerHTML = `
+      <div class="grammar-wrap">
+        <section class="grammar-hero">
+          <h2>${escapeHtml(t("gBookmarksTitle"))} (${starred.length})</h2>
+        </section>
+        ${starred
+          .map(
+            (it) => `
+              <div class="grammar-card" style="cursor:pointer;" data-bmch="${it.chapterId}" data-bmid="${it.id}">
+                <div class="grammar-card-head" style="margin-bottom:8px; padding-bottom:8px;">
+                  <div class="grammar-pattern-row">
+                    <span class="grammar-num">Ch.${String(it.chapterId).padStart(2, "0")}</span>
+                    <span class="grammar-pattern">${escapeHtml(it.pattern)}</span>
+                    <span class="pos-tag">${escapeHtml(it.level)}</span>
+                  </div>
+                  <button class="icon-btn starred bm-unstar" data-unstar="${it.id}" title="북마크 해제">★</button>
+                </div>
+                <div class="${isCyr ? "cyrillic" : ""}" style="font-size:14px; color:var(--text);">${escapeHtml(it.meaning[lang] || it.meaning.ko)}</div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">• ${escapeHtml(it.examples[0].ko)}</div>
+              </div>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+
+    ws.querySelectorAll("[data-bmch]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".bm-unstar")) return;
+        jumpToGrammar(card.dataset.bmch, card.dataset.bmid);
+      });
+    });
+
+    ws.querySelectorAll(".bm-unstar").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        delete state.grammarStarred[btn.dataset.unstar];
+        saveState();
+        renderSidebar();
+        renderGrammarBookmarks(ws);
+      });
+    });
+  }
+
   /* ==================== GLOBAL EVENTS ==================== */
   function openMobileSidebar() {
     document.getElementById("sidebar").classList.add("open");
@@ -2237,11 +2998,46 @@
 
     document.getElementById("bookmarksQuickBtn").addEventListener("click", () => {
       stopBackgroundTimers();
-      state.mode = "bookmarks";
+      if (state.section === "grammar") {
+        state.grammarMode = "bookmarks";
+      } else {
+        state.mode = "bookmarks";
+      }
       saveState();
       closeMobileSidebar();
       renderAll();
     });
+
+    document.querySelectorAll("#sectionSwitch .section-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopBackgroundTimers();
+        state.section = btn.dataset.section;
+        grammarJumpId = null;
+        gQuizState = { answers: {}, checked: false };
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#grammarTabs .mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        stopBackgroundTimers();
+        state.grammarMode = tab.dataset.gmode;
+        grammarJumpId = null;
+        if (state.grammarMode === "quiz") gQuizState = { answers: {}, checked: false };
+        saveState();
+        renderTopbar();
+        renderWorkspace();
+      });
+    });
+
+    const gSearchInput = document.getElementById("grammarSidebarSearch");
+    if (gSearchInput) {
+      gSearchInput.addEventListener("input", () => {
+        grammarSearch = gSearchInput.value;
+        renderGrammarSidebarList();
+      });
+    }
 
     document.querySelectorAll("#phaseFilter .phase-btn").forEach((btn) => {
       btn.addEventListener("click", () => {

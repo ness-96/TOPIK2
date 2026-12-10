@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOPIK II 45일 어휘 마스터</title>
+  <title>TOPIK II 마스터 (어휘 45일 · 문법 93)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1410,6 +1410,338 @@
       .topbar { padding: 14px 16px 0; }
       .workspace { padding: 18px 16px 50px; }
     }
+
+    /* ==================== SECTION SWITCHER & GRAMMAR UI ==================== */
+    .section-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 12px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    .section-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .section-btn:hover { color: var(--text); }
+    .section-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .grammar-sidebar-search {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grammar-sidebar-search input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .grammar-sidebar-search input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Day -> Grammar Bridge Banner in Vocab Mode */
+    .day-grammar-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+    }
+    .bridge-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bridge-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bridge-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .bridge-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Grammar Workspace */
+    .grammar-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .grammar-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .grammar-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grammar-hero h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .grammar-hero p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .grammar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .grammar-card.learned {
+      border-color: var(--success);
+    }
+    .grammar-card.highlight-jump {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+    }
+    .grammar-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grammar-pattern-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grammar-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .grammar-pattern {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .grammar-day-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .grammar-day-badge:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .grammar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .grammar-meanings {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .grammar-sub-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 14px 0 8px;
+    }
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .form-table th, .form-table td {
+      padding: 8px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-table th {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .form-table tr:last-child td { border-bottom: none; }
+    .form-rule {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .grammar-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--warn-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .grammar-ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .grammar-ex-item {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .grammar-ex-ko {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .grammar-ex-trans {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Compare Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .compare-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .compare-pattern {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .compare-desc {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Grammar Quiz */
+    .gquiz-opt-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gquiz-opt {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gquiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .gquiz-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .gquiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .gquiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
   </style>
 </head>
 <body>
@@ -1419,8 +1751,12 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand">
-          <span>TOPIK II 어휘 마스터</span>
+          <span>TOPIK II 마스터</span>
           <span class="brand-badge">45일</span>
+        </div>
+        <div class="section-switch" id="sectionSwitch">
+          <button class="section-btn active" data-section="vocab" id="secVocabBtn">📘 어휘 45일</button>
+          <button class="section-btn" data-section="grammar" id="secGrammarBtn">📐 문법 26장</button>
         </div>
         <div class="overall-progress">
           <div class="progress-row">
@@ -1445,6 +1781,10 @@
         <button class="phase-btn" data-phase="1">중급</button>
         <button class="phase-btn" data-phase="2">고급</button>
         <button class="phase-btn" data-phase="3">실전</button>
+      </div>
+
+      <div class="grammar-sidebar-search" id="grammarSidebarSearchWrap" style="display:none;">
+        <input type="text" id="grammarSidebarSearch" placeholder="문법 검색 (예: -느라고, 이유)..." autocomplete="off" />
       </div>
 
       <div class="day-list" id="dayList"></div>
@@ -1481,6 +1821,12 @@
           <button class="mode-tab" data-mode="exam">🎯 토픽 실전</button>
           <button class="mode-tab" data-mode="writing">📝 한 줄 쓰기</button>
         </nav>
+
+        <nav class="mode-tabs" id="grammarTabs" style="display:none;">
+          <button class="mode-tab active" data-gmode="learn">📚 문법 학습</button>
+          <button class="mode-tab" data-gmode="compare">⚖️ 유사 문법 비교</button>
+          <button class="mode-tab" data-gmode="quiz">🎯 문법 퀴즈</button>
+        </nav>
       </header>
 
       <main class="workspace" id="workspace"></main>
@@ -1490,10 +1836,11 @@
   <div class="word-popover" id="wordPopover"></div>
   <div class="toast" id="toast"></div>
 
-  <script src="data.js?v=20261210_3"></script>
-  <script src="data-extra.js?v=20261210_3"></script>
-  <script src="data-reading-extra.js?v=20261210_3"></script>
-  <script src="data-topik-exam.js?v=20261210_3"></script>
-  <script src="app.js?v=20261210_3"></script>
+  <script src="data.js?v=20261211_1"></script>
+  <script src="data-extra.js?v=20261211_1"></script>
+  <script src="data-reading-extra.js?v=20261211_1"></script>
+  <script src="data-topik-exam.js?v=20261211_1"></script>
+  <script src="data-grammar.js?v=20261211_1"></script>
+  <script src="app.js?v=20261211_1"></script>
 </body>
 </html>
