@@ -2,6 +2,29 @@
   const STORAGE_KEY = "topik2_vocab_app_v2";
   const DAY_MS = 24 * 60 * 60 * 1000;
 
+  const UI_LANG_OPTIONS = [
+    {
+      code: "ko",
+      label: "한국어",
+      flag: `<svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M15 10a2.5 2.5 0 0 1-5 0 5 5 0 0 0 10 0 2.5 2.5 0 0 1-5 0z" fill="#0047a0"/><g stroke="#111" stroke-width="1.1"><line x1="5" y1="4.5" x2="8.5" y2="2.5"/><line x1="6" y1="6" x2="9.5" y2="4"/><line x1="7" y1="7.5" x2="10.5" y2="5.5"/><line x1="21.5" y1="2.5" x2="25" y2="4.5"/><line x1="20.5" y1="4" x2="24" y2="6"/><line x1="19.5" y1="5.5" x2="23" y2="7.5"/><line x1="5" y1="15.5" x2="8.5" y2="17.5"/><line x1="6" y1="14" x2="9.5" y2="16"/><line x1="21.5" y1="17.5" x2="25" y2="15.5"/><line x1="20.5" y1="16" x2="24" y2="14"/></g></svg>`
+    },
+    {
+      code: "en",
+      label: "English",
+      flag: `<svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="2.2"/><rect y="4.4" width="30" height="2.2"/><rect y="8.8" width="30" height="2.2"/><rect y="13.2" width="30" height="2.2"/><rect y="17.6" width="30" height="2.4"/></g><rect width="13" height="11" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="2.8" r="0.8"/><circle cx="6.5" cy="2.8" r="0.8"/><circle cx="10" cy="2.8" r="0.8"/><circle cx="4.8" cy="5.5" r="0.8"/><circle cx="8.2" cy="5.5" r="0.8"/><circle cx="3" cy="8.2" r="0.8"/><circle cx="6.5" cy="8.2" r="0.8"/><circle cx="10" cy="8.2" r="0.8"/></g></svg>`
+    },
+    {
+      code: "ru",
+      label: "Русский",
+      flag: `<svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="6.67" y="0" fill="#fff"/><rect width="30" height="6.67" y="6.67" fill="#0039a6"/><rect width="30" height="6.67" y="13.33" fill="#d52b1e"/></svg>`
+    },
+    {
+      code: "uk",
+      label: "Українська",
+      flag: `<svg class="flag-icon" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="10" y="0" fill="#0057b7"/><rect width="30" height="10" y="10" fill="#ffd700"/></svg>`
+    }
+  ];
+
   const I18N = {
     ko: {
       brand: "TOPIK II 어휘 마스터",
@@ -549,8 +572,27 @@
       `Day ${String(meta.day).padStart(2, "0")}. ${meta.title}`;
     document.getElementById("currentLevelTag").textContent = meta.level;
 
-    const uiSelect = document.getElementById("uiLangSelect");
-    if (uiSelect) uiSelect.value = state.uiLang || "ko";
+    const curOpt = UI_LANG_OPTIONS.find((o) => o.code === (state.uiLang || "ko")) || UI_LANG_OPTIONS[0];
+    const uiLangBtn = document.getElementById("uiLangBtn");
+    if (uiLangBtn) {
+      uiLangBtn.innerHTML = `${curOpt.flag}<span>${curOpt.label}</span><span style="font-size:10px; opacity:0.65;">▾</span>`;
+    }
+    const uiLangMenu = document.getElementById("uiLangMenu");
+    if (uiLangMenu) {
+      uiLangMenu.innerHTML = UI_LANG_OPTIONS.map(
+        (o) => `<button class="lang-option ${o.code === curOpt.code ? "active" : ""}" data-uilang="${o.code}">${o.flag}<span>${o.label}</span></button>`
+      ).join("");
+      uiLangMenu.querySelectorAll(".lang-option").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.uiLang = btn.dataset.uilang;
+          uiLangMenu.classList.remove("open");
+          applyThemeAndLang();
+          saveState();
+          renderAll();
+        });
+      });
+    }
 
     const themeBtn = document.getElementById("themeToggle");
     if (themeBtn) {
@@ -2210,12 +2252,15 @@
       });
     });
 
-    document.getElementById("uiLangSelect").addEventListener("change", (e) => {
-      state.uiLang = e.target.value;
-      applyThemeAndLang();
-      saveState();
-      renderAll();
-    });
+    const uiLangBtn = document.getElementById("uiLangBtn");
+    const uiLangMenu = document.getElementById("uiLangMenu");
+    if (uiLangBtn && uiLangMenu) {
+      uiLangBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = uiLangMenu.classList.toggle("open");
+        uiLangBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
 
     document.getElementById("themeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -2238,6 +2283,10 @@
     });
 
     document.addEventListener("click", (e) => {
+      const langMenu = document.getElementById("uiLangMenu");
+      if (langMenu && langMenu.classList.contains("open") && !e.target.closest("#langDropdown")) {
+        langMenu.classList.remove("open");
+      }
       const pop = document.getElementById("wordPopover");
       if (!pop || !pop.classList.contains("show")) return;
       if (e.target.closest("#wordPopover") || e.target.closest(".reading-word")) return;
