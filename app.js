@@ -1402,7 +1402,7 @@
       subHtml = `빈칸에 알맞은 어휘를 고르세요. (${escapeHtml(w.en)})`;
     } else if (q.qType === "typing") {
       promptHtml = escapeHtml(w.ko);
-      subHtml = `EN: ${escapeHtml(w.en)} · RU: ${escapeHtml(w.ru)} · UK: ${escapeHtml(w.uk)}<br/><span style="color:#334155;">예문: ${escapeHtml(makeClozeExample(w.ex, w.word))}</span>`;
+      subHtml = `EN: ${escapeHtml(w.en)} · RU: ${escapeHtml(w.ru)} · UK: ${escapeHtml(w.uk)}<br/><span style="color:var(--text-muted);">예문: ${escapeHtml(makeClozeExample(w.ex, w.word))}</span>`;
     }
 
     ws.innerHTML = `
