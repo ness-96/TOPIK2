@@ -1822,15 +1822,20 @@
           .map(
             (w, idx) => `
               <div class="writing-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                   <div>
                     <strong style="font-size:17px;">${idx + 1}. ${escapeHtml(w.word)}</strong>
                     <span class="pos-tag">${escapeHtml(w.pos)}</span>
-                    <span style="font-size:13px; color:var(--text-muted); margin-left:6px;">${escapeHtml(w.ko)} (${escapeHtml(w.en)})</span>
                   </div>
                   <button class="icon-btn speak-word" data-audio="${w.id}_w">🔊</button>
                 </div>
-                <div style="font-size:12.5px; color:var(--text-light); margin-top:4px;">참고 예문: ${escapeHtml(w.ex)}</div>
+                <div class="meanings" style="margin-top:8px;">
+                  ${state.langs.ko ? `<div class="meaning-ko">${escapeHtml(w.ko)}</div>` : ""}
+                  ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(w.en)}</span></div>` : ""}
+                  ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(w.ru)}</span></div>` : ""}
+                  ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(w.uk)}</span></div>` : ""}
+                </div>
+                <div style="font-size:12.5px; color:var(--text-light); margin-top:8px;">참고 예문: ${escapeHtml(w.ex)}</div>
                 <textarea class="writing-textarea" data-wid="${w.id}" placeholder="'${escapeHtml(w.word)}'을/를 넣어서 문장을 만들어 보세요...">${escapeHtml(state.writings[dayKey][w.id] || "")}</textarea>
               </div>
             `
