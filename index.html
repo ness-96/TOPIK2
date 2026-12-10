@@ -1180,6 +1180,78 @@
       color: var(--danger);
     }
 
+    /* Clickable Reading Words & Floating Cursor Popover */
+    .reading-hint {
+      font-size: 12.5px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+    .reading-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 2px;
+      transition: background-color 0.15s, color 0.15s;
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.65);
+    }
+    .reading-word:hover,
+    .reading-word.active-tok {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .word-popover {
+      position: fixed;
+      z-index: 120;
+      width: 280px;
+      max-width: calc(100vw - 24px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .word-popover.show { display: block; }
+    .popover-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .popover-base {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .popover-tok {
+      font-size: 11.5px;
+      color: var(--text-light);
+    }
+    .translation-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .trans-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
     /* SRS Rating Buttons */
     .srs-rate-grid {
       display: grid;
@@ -1300,10 +1372,12 @@
     </div>
   </div>
 
+  <div class="word-popover" id="wordPopover"></div>
   <div class="toast" id="toast"></div>
 
   <script src="data.js"></script>
   <script src="data-extra.js"></script>
+  <script src="data-reading-extra.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

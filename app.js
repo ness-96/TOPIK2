@@ -59,6 +59,9 @@
       readingCheck: "채점하기",
       readingReset: "다시 풀기",
       readingListen: "🔊 지문 전체 듣기",
+      readingTranslate: "🌐 번역 보기",
+      readingHideTranslate: "🌐 번역 숨기기",
+      readingHint: "💡 본문 속 단어를 클릭하면 커서 옆에 뜻이 나타납니다.",
       writingTitle: "📝 오늘의 한 줄 쓰기 미션 (3문장)",
       writingDesc: "아래 3개 어휘를 활용해 자기만의 문장을 작성하고 선생님께 제출해 보세요.",
       writingReroll: "🎲 다른 단어 3개 뽑기",
@@ -120,6 +123,9 @@
       readingCheck: "Check Answers",
       readingReset: "Reset",
       readingListen: "🔊 Listen to Passage",
+      readingTranslate: "🌐 Show Translation",
+      readingHideTranslate: "🌐 Hide Translation",
+      readingHint: "💡 Click any word in the passage to see its meaning beside your cursor.",
       writingTitle: "📝 Daily Writing Mission (3 Sentences)",
       writingDesc: "Write 3 sentences using the words below and copy them to share with your teacher.",
       writingReroll: "🎲 Pick 3 New Words",
@@ -181,6 +187,9 @@
       readingCheck: "Проверить",
       readingReset: "Сбросить",
       readingListen: "🔊 Прослушать текст",
+      readingTranslate: "🌐 Перевод",
+      readingHideTranslate: "🌐 Скрыть перевод",
+      readingHint: "💡 Нажмите на любое слово в тексте, чтобы увидеть его значение рядом с курсором.",
       writingTitle: "📝 Письменное задание (3 предложения)",
       writingDesc: "Составьте 3 предложения со словами ниже и скопируйте для проверки.",
       writingReroll: "🎲 Другие 3 слова",
@@ -242,6 +251,9 @@
       readingCheck: "Перевірити",
       readingReset: "Скинути",
       readingListen: "🔊 Прослухати текст",
+      readingTranslate: "🌐 Переклад",
+      readingHideTranslate: "🌐 Сховати переклад",
+      readingHint: "💡 Натисніть на будь-яке слово в тексті, щоб побачити його значення поруч із курсором.",
       writingTitle: "📝 Письмове завдання (3 речення)",
       writingDesc: "Складіть 3 речення зі словами нижче та скопіюйте для перевірки викладачем.",
       writingReroll: "🎲 Інші 3 слова",
@@ -289,6 +301,7 @@
   let matchState = { subMode: "colloc", selectedLeft: null, matchedKeys: {}, speedActive: false, speedTime: 60, speedScore: 0, speedTiles: [], speedSelected: null, speedTimerId: null };
   let readingAnswers = {};
   let readingChecked = false;
+  let readingShowTrans = false;
   let writingWords = [];
   let autoPlay = { active: false, idx: 0, withEx: true, timerId: null };
   let currentAudio = null;
@@ -514,6 +527,7 @@
         matchState.speedActive = false;
         readingAnswers = {};
         readingChecked = false;
+        readingShowTrans = false;
         writingWords = [];
         srsState.queue = [];
         saveState();
@@ -1719,8 +1733,75 @@
   }
 
   /* ==================== 6. MINI READING CLOZE MODE ==================== */
+  function hideWordPopover() {
+    const pop = document.getElementById("wordPopover");
+    if (pop) pop.classList.remove("show");
+    document.querySelectorAll(".reading-word.active-tok").forEach((el) => el.classList.remove("active-tok"));
+  }
+
+  function lookupReadingToken(tok, day) {
+    const rExtra = window.TOPIK_READING_EXTRA && window.TOPIK_READING_EXTRA[day];
+    if (rExtra && rExtra.glossary) {
+      if (rExtra.glossary[tok]) return rExtra.glossary[tok];
+      const stripped = tok.replace(/[.,!?]/g, "");
+      if (rExtra.glossary[stripped]) return rExtra.glossary[stripped];
+    }
+    const allWords = getAllLoadedWords();
+    const clean = tok.replace(/[.,!?]/g, "");
+    const found = allWords.find((w) => {
+      const stem = w.word.endsWith("하다") ? w.word.slice(0, -2) : w.word.endsWith("다") ? w.word.slice(0, -1) : w.word;
+      return clean === w.word || (stem.length >= 2 && clean.startsWith(stem));
+    });
+    if (found) {
+      return { base: found.word, ko: found.ko, en: found.en, ru: found.ru, uk: found.uk };
+    }
+    return null;
+  }
+
+  function showWordPopover(el, tok, x, y, day) {
+    const entry = lookupReadingToken(tok, day);
+    const pop = document.getElementById("wordPopover");
+    if (!pop || !entry) return;
+
+    document.querySelectorAll(".reading-word.active-tok").forEach((node) => node.classList.remove("active-tok"));
+    el.classList.add("active-tok");
+
+    pop.innerHTML = `
+      <div class="popover-head">
+        <span class="popover-base">${escapeHtml(entry.base)}</span>
+        <span class="popover-tok">${escapeHtml(tok)}</span>
+      </div>
+      <div class="meanings">
+        <div class="meaning-ko">${escapeHtml(entry.ko)}</div>
+        <div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(entry.en)}</span></div>
+        <div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(entry.ru)}</span></div>
+        <div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(entry.uk)}</span></div>
+      </div>
+    `;
+    pop.classList.add("show");
+
+    const rect = pop.getBoundingClientRect();
+    let left = x + 12;
+    let top = y + 12;
+    if (left + rect.width > window.innerWidth - 12) left = Math.max(12, x - rect.width - 12);
+    if (top + rect.height > window.innerHeight - 12) top = Math.max(12, y - rect.height - 12);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  function tokenizeReadingText(text) {
+    return text
+      .split(/(\s+)/)
+      .map((part) => {
+        if (!part.trim()) return part;
+        return `<span class="reading-word" data-tok="${escapeHtml(part)}">${escapeHtml(part)}</span>`;
+      })
+      .join("");
+  }
+
   function renderReadingMode(ws, data) {
     const extra = getExtraData(state.currentDay);
+    const rExtra = window.TOPIK_READING_EXTRA && window.TOPIK_READING_EXTRA[state.currentDay];
     const reading = extra && extra.miniReading;
 
     if (!reading) {
@@ -1731,7 +1812,7 @@
     let blankIdx = 0;
     const passageHtml = reading.segments
       .map((seg) => {
-        if (typeof seg === "string") return escapeHtml(seg);
+        if (typeof seg === "string") return tokenizeReadingText(seg);
         const idx = blankIdx++;
         const chosen = readingAnswers[idx] || "";
         let cls = "";
@@ -1749,6 +1830,7 @@
 
     const blanks = reading.segments.filter((s) => typeof s !== "string");
     const correctCount = blanks.filter((b, i) => readingAnswers[i] === b.answer).length;
+    const trans = rExtra && rExtra.translations;
 
     ws.innerHTML = `
       <div class="reading-card">
@@ -1756,6 +1838,7 @@
           <div>
             <span class="level-tag">TOPIK II 문맥 독해</span>
             <h2 style="font-size:20px; margin-top:6px;">📰 ${escapeHtml(reading.title)}</h2>
+            <div class="reading-hint">${escapeHtml(t("readingHint"))}</div>
           </div>
           <button class="btn" id="readAllAudioBtn">${escapeHtml(t("readingListen"))}</button>
         </div>
@@ -1774,9 +1857,31 @@
         <div class="fc-nav" style="justify-content:flex-start;">
           <button class="btn btn-primary" id="checkReadingBtn">${escapeHtml(t("readingCheck"))}</button>
           <button class="btn" id="resetReadingBtn">${escapeHtml(t("readingReset"))}</button>
+          ${
+            trans
+              ? `<button class="btn ${readingShowTrans ? "btn-success" : ""}" id="toggleTransBtn">${escapeHtml(readingShowTrans ? t("readingHideTranslate") : t("readingTranslate"))}</button>`
+              : ""
+          }
         </div>
+
+        ${
+          readingShowTrans && trans
+            ? `<div class="translation-box">
+                 <div class="trans-item"><span class="lang-tag en">EN</span><span>${escapeHtml(trans.en)}</span></div>
+                 <div class="trans-item"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(trans.ru)}</span></div>
+                 <div class="trans-item"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(trans.uk)}</span></div>
+               </div>`
+            : ""
+        }
       </div>
     `;
+
+    ws.querySelectorAll(".reading-word").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showWordPopover(el, el.dataset.tok, e.clientX, e.clientY, state.currentDay);
+      });
+    });
 
     ws.querySelectorAll(".cloze-select").forEach((sel) => {
       sel.addEventListener("change", () => {
@@ -1787,14 +1892,24 @@
 
     document.getElementById("readAllAudioBtn").addEventListener("click", () => playAudioKey(`reading_${state.currentDay}`));
     document.getElementById("checkReadingBtn").addEventListener("click", () => {
+      hideWordPopover();
       readingChecked = true;
       renderReadingMode(ws, data);
     });
     document.getElementById("resetReadingBtn").addEventListener("click", () => {
+      hideWordPopover();
       readingAnswers = {};
       readingChecked = false;
       renderReadingMode(ws, data);
     });
+    const transBtn = document.getElementById("toggleTransBtn");
+    if (transBtn) {
+      transBtn.addEventListener("click", () => {
+        hideWordPopover();
+        readingShowTrans = !readingShowTrans;
+        renderReadingMode(ws, data);
+      });
+    }
   }
 
   /* ==================== 7. WRITING LAB MODE ==================== */
@@ -1941,7 +2056,15 @@
       });
     });
 
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("wordPopover");
+      if (!pop || !pop.classList.contains("show")) return;
+      if (e.target.closest("#wordPopover") || e.target.closest(".reading-word")) return;
+      hideWordPopover();
+    });
+
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hideWordPopover();
       if (state.mode !== "flashcard") return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.code === "Space") {
