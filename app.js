@@ -2,10 +2,239 @@
   const STORAGE_KEY = "topik2_vocab_app_v2";
   const DAY_MS = 24 * 60 * 60 * 1000;
 
+  const I18N = {
+    ko: {
+      brand: "TOPIK II 어휘 마스터",
+      daysBadge: "45일",
+      overallProgress: "전체 암기 진도",
+      wordsUnit: "단어",
+      streak: (n) => `🔥 ${n}일 연속`,
+      srsShort: (n) => `🔔 복습 ${n}`,
+      phaseAll: "전체",
+      phase1: "중급",
+      phase2: "고급",
+      phase3: "실전",
+      comingSoon: "준비중",
+      tabStudy: "📖 단어장",
+      tabSrs: "🔔 SRS 복습",
+      tabFlashcard: "🃏 플래시카드",
+      tabQuiz: "✍️ 실전 퀴즈",
+      tabMatch: "🎮 매칭 게임",
+      tabReading: "📰 미니 독해",
+      tabWriting: "📝 한 줄 쓰기",
+      themeToDark: "🌙 야간 모드",
+      themeToLight: "☀️ 주간 모드",
+      cardLangLabel: "단어 표시 언어:",
+      langKo: "한국어 뜻",
+      langEx: "예문",
+      searchPlaceholder: "단어 또는 뜻 검색 (한/EN/RU/UK)...",
+      filterAll: "전체",
+      filterUnlearned: "미암기",
+      filterLearned: "암기완료",
+      filterStarred: "⭐ 북마크",
+      autoPlayIdle: "이동 중 자동 듣기 모드 (단어 + 예문 연속 재생)",
+      autoPlayWithEx: "예문 포함",
+      autoPlayStart: "▶ 전체 듣기 시작",
+      autoPlayStop: "⏹ 정지",
+      collocTitle: "🔗 오늘의 핵심 연어 (Collocations)",
+      hanjaTitle: "🌱 한자어 어근 확장 (Word Family) — 뿌리 하나로 5단어 연결하기",
+      synLabel: "유의어",
+      antLabel: "반의어",
+      srsAgain: "다시 보기",
+      srsAgainSub: "오늘 바로",
+      srsHard: "어려움",
+      srsHardSub: "1일 뒤",
+      srsGood: "보통",
+      srsGoodSub: "3일 뒤",
+      srsEasy: "쉬움 ✓",
+      srsEasySub: "7일 뒤",
+      quizStart: "퀴즈 시작하기 →",
+      matchColloc: "🔗 연어 짝짓기",
+      matchSpeed: "⚡ 60초 스피드 매칭",
+      readingCheck: "채점하기",
+      readingReset: "다시 풀기",
+      readingListen: "🔊 지문 전체 듣기",
+      writingTitle: "📝 오늘의 한 줄 쓰기 미션 (3문장)",
+      writingDesc: "아래 3개 어휘를 활용해 자기만의 문장을 작성하고 선생님께 제출해 보세요.",
+      writingReroll: "🎲 다른 단어 3개 뽑기",
+      writingCopy: "📋 작성 내용 복사"
+    },
+    en: {
+      brand: "TOPIK II Vocab Master",
+      daysBadge: "45d",
+      overallProgress: "Overall Progress",
+      wordsUnit: "words",
+      streak: (n) => `🔥 ${n}-day streak`,
+      srsShort: (n) => `🔔 Due ${n}`,
+      phaseAll: "All",
+      phase1: "Interm.",
+      phase2: "Adv.",
+      phase3: "Exam",
+      comingSoon: "Soon",
+      tabStudy: "📖 Study",
+      tabSrs: "🔔 SRS Review",
+      tabFlashcard: "🃏 Flashcards",
+      tabQuiz: "✍️ Quiz",
+      tabMatch: "🎮 Match",
+      tabReading: "📰 Mini Reading",
+      tabWriting: "📝 Writing",
+      themeToDark: "🌙 Dark Mode",
+      themeToLight: "☀️ Light Mode",
+      cardLangLabel: "Card Display:",
+      langKo: "Korean Def.",
+      langEx: "Examples",
+      searchPlaceholder: "Search words or meanings (KO/EN/RU/UK)...",
+      filterAll: "All",
+      filterUnlearned: "Unlearned",
+      filterLearned: "Learned",
+      filterStarred: "⭐ Starred",
+      autoPlayIdle: "Hands-free Auto-play (Words + Examples)",
+      autoPlayWithEx: "Examples",
+      autoPlayStart: "▶ Play All",
+      autoPlayStop: "⏹ Stop",
+      collocTitle: "🔗 Key Collocations",
+      hanjaTitle: "🌱 Hanja Word Families — Connect 5 Words from 1 Root",
+      synLabel: "Syn",
+      antLabel: "Ant",
+      srsAgain: "Again",
+      srsAgainSub: "Today",
+      srsHard: "Hard",
+      srsHardSub: "1 day",
+      srsGood: "Good",
+      srsGoodSub: "3 days",
+      srsEasy: "Easy ✓",
+      srsEasySub: "7 days",
+      quizStart: "Start Quiz →",
+      matchColloc: "🔗 Collocation Match",
+      matchSpeed: "⚡ 60s Speed Match",
+      readingCheck: "Check Answers",
+      readingReset: "Reset",
+      readingListen: "🔊 Listen to Passage",
+      writingTitle: "📝 Daily Writing Mission (3 Sentences)",
+      writingDesc: "Write 3 sentences using the words below and copy them to share with your teacher.",
+      writingReroll: "🎲 Pick 3 New Words",
+      writingCopy: "📋 Copy Answers"
+    },
+    ru: {
+      brand: "TOPIK II Словарь",
+      daysBadge: "45 дн.",
+      overallProgress: "Общий прогресс",
+      wordsUnit: "сл.",
+      streak: (n) => `🔥 ${n} дн. подряд`,
+      srsShort: (n) => `🔔 Повтор ${n}`,
+      phaseAll: "Все",
+      phase1: "Средн.",
+      phase2: "Продв.",
+      phase3: "Экзам.",
+      comingSoon: "Скоро",
+      tabStudy: "📖 Словарь",
+      tabSrs: "🔔 Повтор SRS",
+      tabFlashcard: "🃏 Карточки",
+      tabQuiz: "✍️ Тест",
+      tabMatch: "🎮 Игры",
+      tabReading: "📰 Чтение",
+      tabWriting: "📝 Письмо",
+      themeToDark: "🌙 Ночной режим",
+      themeToLight: "☀️ Дневной режим",
+      cardLangLabel: "Языки карточек:",
+      langKo: "Кор. знач.",
+      langEx: "Примеры",
+      searchPlaceholder: "Поиск слов или значений (KO/EN/RU/UK)...",
+      filterAll: "Все",
+      filterUnlearned: "Не изучено",
+      filterLearned: "Изучено",
+      filterStarred: "⭐ Избранное",
+      autoPlayIdle: "Автовоспроизведение (слова + примеры)",
+      autoPlayWithEx: "Примеры",
+      autoPlayStart: "▶ Слушать всё",
+      autoPlayStop: "⏹ Стоп",
+      collocTitle: "🔗 Ключевые словосочетания",
+      hanjaTitle: "🌱 Корни ханча — учим группы слов по одному корню",
+      synLabel: "Синоним",
+      antLabel: "Антоним",
+      srsAgain: "Снова",
+      srsAgainSub: "Сегодня",
+      srsHard: "Трудно",
+      srsHardSub: "1 день",
+      srsGood: "Норм.",
+      srsGoodSub: "3 дня",
+      srsEasy: "Легко ✓",
+      srsEasySub: "7 дней",
+      quizStart: "Начать тест →",
+      matchColloc: "🔗 Подбор сочетаний",
+      matchSpeed: "⚡ Скорость 60 сек",
+      readingCheck: "Проверить",
+      readingReset: "Сбросить",
+      readingListen: "🔊 Прослушать текст",
+      writingTitle: "📝 Письменное задание (3 предложения)",
+      writingDesc: "Составьте 3 предложения со словами ниже и скопируйте для проверки.",
+      writingReroll: "🎲 Другие 3 слова",
+      writingCopy: "📋 Копировать"
+    },
+    uk: {
+      brand: "TOPIK II Словник",
+      daysBadge: "45 дн.",
+      overallProgress: "Загальний прогрес",
+      wordsUnit: "сл.",
+      streak: (n) => `🔥 ${n} дн. поспіль`,
+      srsShort: (n) => `🔔 Повтор ${n}`,
+      phaseAll: "Усі",
+      phase1: "Середн.",
+      phase2: "Висок.",
+      phase3: "Іспит",
+      comingSoon: "Скоро",
+      tabStudy: "📖 Словник",
+      tabSrs: "🔔 Повтор SRS",
+      tabFlashcard: "🃏 Картки",
+      tabQuiz: "✍️ Тест",
+      tabMatch: "🎮 Ігри",
+      tabReading: "📰 Читання",
+      tabWriting: "📝 Письмо",
+      themeToDark: "🌙 Нічний режим",
+      themeToLight: "☀️ Денний режим",
+      cardLangLabel: "Мови карток:",
+      langKo: "Кор. знач.",
+      langEx: "Приклади",
+      searchPlaceholder: "Пошук слів або значень (KO/EN/RU/UK)...",
+      filterAll: "Усі",
+      filterUnlearned: "Не вивчено",
+      filterLearned: "Вивчено",
+      filterStarred: "⭐ Обране",
+      autoPlayIdle: "Автовідтворення (слова + приклади)",
+      autoPlayWithEx: "Приклади",
+      autoPlayStart: "▶ Слухати все",
+      autoPlayStop: "⏹ Стоп",
+      collocTitle: "🔗 Ключові словосполучення",
+      hanjaTitle: "🌱 Корені ханча — пов'язуємо слова за одним коренем",
+      synLabel: "Синонім",
+      antLabel: "Антонім",
+      srsAgain: "Знову",
+      srsAgainSub: "Сьогодні",
+      srsHard: "Складно",
+      srsHardSub: "1 день",
+      srsGood: "Добре",
+      srsGoodSub: "3 дні",
+      srsEasy: "Легко ✓",
+      srsEasySub: "7 днів",
+      quizStart: "Почати тест →",
+      matchColloc: "🔗 Добір словосполучень",
+      matchSpeed: "⚡ Швидкість 60 с",
+      readingCheck: "Перевірити",
+      readingReset: "Скинути",
+      readingListen: "🔊 Прослухати текст",
+      writingTitle: "📝 Письмове завдання (3 речення)",
+      writingDesc: "Складіть 3 речення зі словами нижче та скопіюйте для перевірки викладачем.",
+      writingReroll: "🎲 Інші 3 слова",
+      writingCopy: "📋 Копіювати"
+    }
+  };
+
   const defaultState = {
     currentDay: 1,
     mode: "study",
     phaseFilter: "all",
+    uiLang: "ko",
+    theme: "light",
     langs: { ko: true, en: true, ru: true, uk: true, ex: true },
     memorized: {},
     starred: {},
@@ -17,7 +246,18 @@
     lastStudyDate: null
   };
 
+  function t(key) {
+    const dict = I18N[state.uiLang] || I18N.ko;
+    return dict[key] !== undefined ? dict[key] : I18N.ko[key];
+  }
+
+  function applyThemeAndLang() {
+    document.documentElement.dataset.theme = state.theme === "dark" ? "dark" : "light";
+    document.documentElement.lang = state.uiLang || "ko";
+  }
+
   let state = loadState();
+  applyThemeAndLang();
   updateStreak();
 
   // Ephemeral UI state
@@ -188,11 +428,23 @@
     const pct = allWords.length ? Math.round((memCount / allWords.length) * 100) : 0;
     const dueCount = getDueSrsWords("all").length;
 
-    document.getElementById("overallStats").textContent = `${memCount} / ${allWords.length}단어 (${pct}%)`;
+    const brandSpan = document.querySelector(".brand span:first-child");
+    if (brandSpan) brandSpan.textContent = t("brand");
+    const brandBadge = document.querySelector(".brand-badge");
+    if (brandBadge) brandBadge.textContent = t("daysBadge");
+    const progLabel = document.querySelector(".overall-progress .progress-row span:first-child");
+    if (progLabel) progLabel.textContent = t("overallProgress");
+
+    document.getElementById("overallStats").textContent = `${memCount} / ${allWords.length}${t("wordsUnit")} (${pct}%)`;
     document.getElementById("overallBar").style.width = `${pct}%`;
-    document.getElementById("streakPill").textContent = `🔥 ${state.streak || 1}일 연속`;
-    document.getElementById("srsQuickBtn").textContent = `🔔 복습 ${dueCount}`;
-    document.getElementById("srsTabBadge").textContent = dueCount;
+    document.getElementById("streakPill").textContent = t("streak")(state.streak || 1);
+    document.getElementById("srsQuickBtn").textContent = t("srsShort")(dueCount);
+
+    const phaseMap = { all: t("phaseAll"), "1": t("phase1"), "2": t("phase2"), "3": t("phase3") };
+    document.querySelectorAll("#phaseFilter .phase-btn").forEach((btn) => {
+      btn.textContent = phaseMap[btn.dataset.phase] || btn.textContent;
+      btn.classList.toggle("active", btn.dataset.phase === String(state.phaseFilter));
+    });
 
     const listEl = document.getElementById("dayList");
     const filtered = window.TOPIK_CURRICULUM.filter((item) => {
@@ -204,7 +456,7 @@
       .map((item) => {
         const data = getDayData(item.day);
         const isActive = item.day === state.currentDay;
-        let pillHtml = `<span class="day-pill">준비중</span>`;
+        let pillHtml = `<span class="day-pill">${escapeHtml(t("comingSoon"))}</span>`;
         if (data) {
           const doneCount = data.words.filter((w) => state.memorized[w.id]).length;
           const isDone = doneCount === data.words.length;
@@ -247,10 +499,26 @@
       `Day ${String(meta.day).padStart(2, "0")}. ${meta.title}`;
     document.getElementById("currentLevelTag").textContent = meta.level;
 
-    document.querySelectorAll("#langBar .lang-chip").forEach((chip) => {
-      chip.classList.toggle("active", !!state.langs[chip.dataset.lang]);
-    });
+    const uiSelect = document.getElementById("uiLangSelect");
+    if (uiSelect) uiSelect.value = state.uiLang || "ko";
+
+    const themeBtn = document.getElementById("themeToggle");
+    if (themeBtn) {
+      themeBtn.textContent = state.theme === "dark" ? t("themeToLight") : t("themeToDark");
+    }
+
+    const dueCount = getDueSrsWords("all").length;
+    const tabLabels = {
+      study: t("tabStudy"),
+      srs: `${t("tabSrs")} <span class="tab-badge" id="srsTabBadge">${dueCount}</span>`,
+      flashcard: t("tabFlashcard"),
+      quiz: t("tabQuiz"),
+      match: t("tabMatch"),
+      reading: t("tabReading"),
+      writing: t("tabWriting")
+    };
     document.querySelectorAll("#modeTabs .mode-tab").forEach((tab) => {
+      tab.innerHTML = tabLabels[tab.dataset.mode] || tab.innerHTML;
       tab.classList.toggle("active", tab.dataset.mode === state.mode);
     });
   }
@@ -350,21 +618,30 @@
       <div class="autoplay-bar">
         <div class="autoplay-info">
           <span>🎧</span>
-          <span id="autoPlayStatus">${autoPlay.active ? "재생 중..." : "이동 중 자동 듣기 모드 (단어 + 예문 연속 재생)"}</span>
+          <span id="autoPlayStatus">${autoPlay.active ? "..." : escapeHtml(t("autoPlayIdle"))}</span>
         </div>
         <div class="autoplay-controls">
-          <button class="btn-dark ${autoPlay.withEx ? "active" : ""}" id="toggleAutoEx">예문 포함: ${autoPlay.withEx ? "ON" : "OFF"}</button>
-          <button class="btn-dark active" id="autoPlayBtn">${autoPlay.active ? "⏹ 정지" : "▶ 전체 듣기 시작"}</button>
+          <button class="btn-dark ${autoPlay.withEx ? "active" : ""}" id="toggleAutoEx">${escapeHtml(t("autoPlayWithEx"))}: ${autoPlay.withEx ? "ON" : "OFF"}</button>
+          <button class="btn-dark active" id="autoPlayBtn">${autoPlay.active ? escapeHtml(t("autoPlayStop")) : escapeHtml(t("autoPlayStart"))}</button>
         </div>
       </div>
 
+      <div class="study-lang-bar" id="studyLangBar">
+        <span class="lang-label">${escapeHtml(t("cardLangLabel"))}</span>
+        <button class="lang-chip ${state.langs.ko ? "active" : ""}" data-lang="ko">${escapeHtml(t("langKo"))}</button>
+        <button class="lang-chip ${state.langs.en ? "active" : ""}" data-lang="en">EN</button>
+        <button class="lang-chip ${state.langs.ru ? "active" : ""}" data-lang="ru">RU</button>
+        <button class="lang-chip ${state.langs.uk ? "active" : ""}" data-lang="uk">UK</button>
+        <button class="lang-chip ${state.langs.ex ? "active" : ""}" data-lang="ex">${escapeHtml(t("langEx"))}</button>
+      </div>
+
       <div class="controls-bar">
-        <input type="text" class="search-box" id="searchInput" placeholder="단어 또는 뜻 검색 (한/EN/RU/UK)..." value="${escapeHtml(searchQuery)}" />
+        <input type="text" class="search-box" id="searchInput" placeholder="${escapeHtml(t("searchPlaceholder"))}" value="${escapeHtml(searchQuery)}" />
         <div class="filter-group">
-          <button class="pill-btn ${statusFilter === "all" ? "active" : ""}" data-filter="all">전체 (${data.words.length})</button>
-          <button class="pill-btn ${statusFilter === "unlearned" ? "active" : ""}" data-filter="unlearned">미암기</button>
-          <button class="pill-btn ${statusFilter === "learned" ? "active" : ""}" data-filter="learned">암기완료</button>
-          <button class="pill-btn ${statusFilter === "starred" ? "active" : ""}" data-filter="starred">⭐ 북마크</button>
+          <button class="pill-btn ${statusFilter === "all" ? "active" : ""}" data-filter="all">${escapeHtml(t("filterAll"))} (${data.words.length})</button>
+          <button class="pill-btn ${statusFilter === "unlearned" ? "active" : ""}" data-filter="unlearned">${escapeHtml(t("filterUnlearned"))}</button>
+          <button class="pill-btn ${statusFilter === "learned" ? "active" : ""}" data-filter="learned">${escapeHtml(t("filterLearned"))}</button>
+          <button class="pill-btn ${statusFilter === "starred" ? "active" : ""}" data-filter="starred">${escapeHtml(t("filterStarred"))}</button>
         </div>
       </div>
 
@@ -394,14 +671,14 @@
                       <div class="meanings">
                         ${state.langs.ko ? `<div class="meaning-ko">${escapeHtml(w.ko)}</div>` : ""}
                         ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(w.en)}</span></div>` : ""}
-                        ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span>${escapeHtml(w.ru)}</span></div>` : ""}
-                        ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span>${escapeHtml(w.uk)}</span></div>` : ""}
+                        ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(w.ru)}</span></div>` : ""}
+                        ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(w.uk)}</span></div>` : ""}
                       </div>
                       ${
                         note
                           ? `<div class="syn-ant-row">
-                               ${note.syn ? `<span class="syn-pill">유의어: ${escapeHtml(note.syn)}</span>` : ""}
-                               ${note.ant ? `<span class="ant-pill">반의어: ${escapeHtml(note.ant)}</span>` : ""}
+                               ${note.syn ? `<span class="syn-pill">${escapeHtml(t("synLabel"))}: ${escapeHtml(note.syn)}</span>` : ""}
+                               ${note.ant ? `<span class="ant-pill">${escapeHtml(t("antLabel"))}: ${escapeHtml(note.ant)}</span>` : ""}
                              </div>`
                           : ""
                       }
@@ -423,7 +700,7 @@
       ${
         data.collocations && data.collocations.length
           ? `<section class="collocation-box">
-               <h3>🔗 오늘의 핵심 연어 (Collocations)</h3>
+               <h3>${escapeHtml(t("collocTitle"))}</h3>
                <div class="collocation-list">
                  ${data.collocations.map((c) => `<span class="collocation-chip">${escapeHtml(c)}</span>`).join("")}
                </div>
@@ -434,7 +711,7 @@
       ${
         extra && extra.hanjaRoots && extra.hanjaRoots.length
           ? `<section class="collocation-box">
-               <h3>🌱 한자어 어근 확장 (Word Family) — 뿌리 하나로 5단어 연결하기</h3>
+               <h3>${escapeHtml(t("hanjaTitle"))}</h3>
                <div class="hanja-grid">
                  ${extra.hanjaRoots
                    .map(
@@ -473,6 +750,15 @@
         document.getElementById("autoPlayBtn").textContent = "⏹ 정지";
         runAutoPlayStep(filtered.length ? filtered : data.words);
       }
+    });
+
+    ws.querySelectorAll("#studyLangBar .lang-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const lang = chip.dataset.lang;
+        state.langs[lang] = !state.langs[lang];
+        saveState();
+        renderStudyMode(ws, data);
+      });
     });
 
     const searchInput = document.getElementById("searchInput");
@@ -591,8 +877,8 @@
               <div class="fc-back-meanings">
                 ${state.langs.ko ? `<div class="meaning-ko">${escapeHtml(card.ko)}</div>` : ""}
                 ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(card.en)}</span></div>` : ""}
-                ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span>${escapeHtml(card.ru)}</span></div>` : ""}
-                ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span>${escapeHtml(card.uk)}</span></div>` : ""}
+                ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(card.ru)}</span></div>` : ""}
+                ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(card.uk)}</span></div>` : ""}
               </div>
               <div class="example-box" style="width:100%; text-align:left;">
                 <span>${highlightWordInExample(card.ex, card.word)}</span>
@@ -602,10 +888,10 @@
         </div>
 
         <div class="srs-rate-grid">
-          <button class="srs-btn again" data-days="0"><span>다시 보기</span><small>오늘 바로</small></button>
-          <button class="srs-btn hard" data-days="1"><span>어려움</span><small>1일 뒤</small></button>
-          <button class="srs-btn good" data-days="3"><span>보통</span><small>3일 뒤</small></button>
-          <button class="srs-btn easy" data-days="7"><span>쉬움 ✓</span><small>7일 뒤</small></button>
+          <button class="srs-btn again" data-days="0"><span>${escapeHtml(t("srsAgain"))}</span><small>${escapeHtml(t("srsAgainSub"))}</small></button>
+          <button class="srs-btn hard" data-days="1"><span>${escapeHtml(t("srsHard"))}</span><small>${escapeHtml(t("srsHardSub"))}</small></button>
+          <button class="srs-btn good" data-days="3"><span>${escapeHtml(t("srsGood"))}</span><small>${escapeHtml(t("srsGoodSub"))}</small></button>
+          <button class="srs-btn easy" data-days="7"><span>${escapeHtml(t("srsEasy"))}</span><small>${escapeHtml(t("srsEasySub"))}</small></button>
         </div>
       </div>
     `;
@@ -700,8 +986,8 @@
           <div style="margin-top:14px; font-size:20px; font-weight:700;">${escapeHtml(card.ko)}</div>
           <div style="margin-top:10px; color:var(--text-muted); font-size:14px;">
             ${state.langs.en ? `<div><b>EN:</b> ${escapeHtml(card.en)}</div>` : ""}
-            ${state.langs.ru ? `<div><b>RU:</b> ${escapeHtml(card.ru)}</div>` : ""}
-            ${state.langs.uk ? `<div><b>UK:</b> ${escapeHtml(card.uk)}</div>` : ""}
+            ${state.langs.ru ? `<div class="cyrillic"><b>RU:</b> ${escapeHtml(card.ru)}</div>` : ""}
+            ${state.langs.uk ? `<div class="cyrillic"><b>UK:</b> ${escapeHtml(card.uk)}</div>` : ""}
           </div>
           <div class="fc-hint">카드를 클릭하거나 Space 키를 눌러 정답 확인</div>
         `
@@ -720,8 +1006,8 @@
       <div class="fc-back-meanings">
         ${state.langs.ko ? `<div class="meaning-ko" style="font-size:15.5px;">${escapeHtml(card.ko)}</div>` : ""}
         ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(card.en)}</span></div>` : ""}
-        ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span>${escapeHtml(card.ru)}</span></div>` : ""}
-        ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span>${escapeHtml(card.uk)}</span></div>` : ""}
+        ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span class="cyrillic">${escapeHtml(card.ru)}</span></div>` : ""}
+        ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span class="cyrillic">${escapeHtml(card.uk)}</span></div>` : ""}
       </div>
       <div class="example-box" style="width:100%; text-align:left;">
         <span>${highlightWordInExample(card.ex, card.word)}</span>
@@ -879,7 +1165,7 @@
                 <button class="pill-btn ${quizState.count === 20 ? "active" : ""}" data-qcount="20">20문항</button>
                 <button class="pill-btn ${quizState.count === 30 ? "active" : ""}" data-qcount="30">30문항 (전체)</button>
               </div>
-              <button class="btn btn-primary" id="startQuizBtn">퀴즈 시작하기 →</button>
+              <button class="btn btn-primary" id="startQuizBtn">${escapeHtml(t("quizStart"))}</button>
             </div>
           </div>
         </div>
@@ -1093,8 +1379,8 @@
       <div class="match-wrap">
         <div class="match-header">
           <div class="filter-group">
-            <button class="pill-btn ${matchState.subMode === "colloc" ? "active" : ""}" data-mmode="colloc">🔗 연어 짝짓기</button>
-            <button class="pill-btn ${matchState.subMode === "speed" ? "active" : ""}" data-mmode="speed">⚡ 60초 스피드 매칭 (최고: ${state.speedBest}쌍)</button>
+            <button class="pill-btn ${matchState.subMode === "colloc" ? "active" : ""}" data-mmode="colloc">${escapeHtml(t("matchColloc"))}</button>
+            <button class="pill-btn ${matchState.subMode === "speed" ? "active" : ""}" data-mmode="speed">${escapeHtml(t("matchSpeed"))} (${state.speedBest})</button>
           </div>
           ${
             matchState.subMode === "colloc"
@@ -1321,7 +1607,7 @@
             <span class="level-tag">TOPIK II 문맥 독해</span>
             <h2 style="font-size:20px; margin-top:6px;">📰 ${escapeHtml(reading.title)}</h2>
           </div>
-          <button class="btn" id="readAllAudioBtn">🔊 지문 전체 듣기</button>
+          <button class="btn" id="readAllAudioBtn">${escapeHtml(t("readingListen"))}</button>
         </div>
 
         <div class="reading-passage">${passageHtml}</div>
@@ -1336,8 +1622,8 @@
         }
 
         <div class="fc-nav" style="justify-content:flex-start;">
-          <button class="btn btn-primary" id="checkReadingBtn">채점하기</button>
-          <button class="btn" id="resetReadingBtn">다시 풀기</button>
+          <button class="btn btn-primary" id="checkReadingBtn">${escapeHtml(t("readingCheck"))}</button>
+          <button class="btn" id="resetReadingBtn">${escapeHtml(t("readingReset"))}</button>
         </div>
       </div>
     `;
@@ -1373,12 +1659,12 @@
       <div class="writing-wrap">
         <div class="controls-bar" style="margin-bottom:0;">
           <div>
-            <h2 style="font-size:18px;">📝 오늘의 한 줄 쓰기 미션 (3문장)</h2>
-            <p style="font-size:13px; color:var(--text-muted);">아래 3개 어휘를 활용해 자기만의 문장을 작성하고 선생님께 제출해 보세요.</p>
+            <h2 style="font-size:18px;">${escapeHtml(t("writingTitle"))}</h2>
+            <p style="font-size:13px; color:var(--text-muted);">${escapeHtml(t("writingDesc"))}</p>
           </div>
           <div class="filter-group">
-            <button class="btn" id="rerollWordsBtn">🎲 다른 단어 3개 뽑기</button>
-            <button class="btn btn-primary" id="copyWritingBtn">📋 작성 내용 복사</button>
+            <button class="btn" id="rerollWordsBtn">${escapeHtml(t("writingReroll"))}</button>
+            <button class="btn btn-primary" id="copyWritingBtn">${escapeHtml(t("writingCopy"))}</button>
           </div>
         </div>
 
@@ -1465,14 +1751,18 @@
       });
     });
 
-    document.querySelectorAll("#langBar .lang-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const lang = chip.dataset.lang;
-        state.langs[lang] = !state.langs[lang];
-        saveState();
-        renderTopbar();
-        renderWorkspace();
-      });
+    document.getElementById("uiLangSelect").addEventListener("change", (e) => {
+      state.uiLang = e.target.value;
+      applyThemeAndLang();
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyThemeAndLang();
+      saveState();
+      renderTopbar();
     });
 
     document.querySelectorAll("#modeTabs .mode-tab").forEach((tab) => {

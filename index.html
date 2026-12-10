@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOPIK II 45일 어휘 마스터</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f7fb;
@@ -27,15 +30,46 @@
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.08);
       --sidebar-w: 280px;
+      --font-ko: 'Noto Sans KR', 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-cyrillic: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #a78bfa;
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-ko);
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    html[lang="uk"] body,
+    html[lang="ru"] body,
+    .cyrillic {
+      font-family: var(--font-cyrillic), var(--font-ko);
+      letter-spacing: 0.01em;
     }
 
     /* Layout */
@@ -250,35 +284,117 @@
       color: var(--primary);
     }
 
-    /* Language Toggles */
-    .lang-bar {
+    /* Global Controls (UI Language + Dark Mode) */
+    .global-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ui-lang-select {
+      font-family: var(--font-cyrillic), var(--font-ko);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+    .ui-lang-select:focus { border-color: var(--primary); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .theme-toggle:hover { border-color: var(--primary); }
+
+    /* Study-page Card Display Language Bar */
+    .study-lang-bar {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
     .lang-label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-light);
-      margin-right: 2px;
+      margin-right: 4px;
     }
     .lang-chip {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-soft);
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 99px;
       cursor: pointer;
       transition: all 0.15s;
     }
     .lang-chip.active {
-      background: #1e293b;
+      background: var(--primary);
       color: #fff;
-      border-color: #1e293b;
+      border-color: var(--primary);
     }
+
+    /* Dark mode surface refinements */
+    [data-theme="dark"] .word-card.memorized {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    [data-theme="dark"] .example-box {
+      color: var(--text-muted);
+    }
+    [data-theme="dark"] .example-box mark {
+      background: rgba(96, 165, 250, 0.25);
+      color: #93c5fd;
+    }
+    [data-theme="dark"] .search-box,
+    [data-theme="dark"] .typing-input,
+    [data-theme="dark"] .writing-textarea {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    [data-theme="dark"] .progress-track {
+      background: #1e293b;
+    }
+    [data-theme="dark"] .day-item.active {
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+    [data-theme="dark"] .lang-tag.en { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+    [data-theme="dark"] .lang-tag.ru { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
+    [data-theme="dark"] .lang-tag.uk { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    [data-theme="dark"] .syn-pill { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    [data-theme="dark"] .ant-pill { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    [data-theme="dark"] .stat-pill { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    [data-theme="dark"] .stat-pill.srs { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.35); }
+    [data-theme="dark"] .timer-pill { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    [data-theme="dark"] .srs-btn.again { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    [data-theme="dark"] .srs-btn.hard { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    [data-theme="dark"] .srs-btn.good { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+    [data-theme="dark"] .srs-btn.easy { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    [data-theme="dark"] .autoplay-bar { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--border); }
+    [data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
 
     /* Mode Tabs */
     .mode-tabs {
@@ -1141,13 +1257,14 @@
             </div>
           </div>
 
-          <div class="lang-bar" id="langBar">
-            <span class="lang-label">표시 언어:</span>
-            <button class="lang-chip active" data-lang="ko">한국어 뜻</button>
-            <button class="lang-chip active" data-lang="en">EN</button>
-            <button class="lang-chip active" data-lang="ru">RU</button>
-            <button class="lang-chip active" data-lang="uk">UK</button>
-            <button class="lang-chip active" data-lang="ex">예문</button>
+          <div class="global-controls">
+            <select class="ui-lang-select" id="uiLangSelect" aria-label="사이트 언어 선택">
+              <option value="ko">🌐 한국어</option>
+              <option value="en">🌐 English</option>
+              <option value="ru">🌐 Русский</option>
+              <option value="uk">🌐 Українська</option>
+            </select>
+            <button class="theme-toggle" id="themeToggle" aria-label="주간/야간 모드 전환">🌙 야간 모드</button>
           </div>
         </div>
 
