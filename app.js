@@ -1,5 +1,6 @@
 (function () {
-  const STORAGE_KEY = "topik2_vocab_app_v1";
+  const STORAGE_KEY = "topik2_vocab_app_v2";
+  const DAY_MS = 24 * 60 * 60 * 1000;
 
   const defaultState = {
     currentDay: 1,
@@ -8,27 +9,61 @@
     langs: { ko: true, en: true, ru: true, uk: true, ex: true },
     memorized: {},
     starred: {},
+    srs: {}, // { wordId: { nextDue: ms, interval: days, reps: n } }
     writings: {},
-    quizBest: {}
+    quizBest: {},
+    speedBest: 0,
+    streak: 1,
+    lastStudyDate: null
   };
 
   let state = loadState();
+  updateStreak();
 
   // Ephemeral UI state
   let searchQuery = "";
-  let statusFilter = "all"; // all | unlearned | learned | starred
+  let statusFilter = "all";
   let fcState = { list: [], index: 0, flipped: false, reverse: false, filter: "all" };
+  let srsState = { scope: "day", queue: [], flipped: false };
   let quizState = { active: false, type: "mixed", count: 10, questions: [], idx: 0, score: 0, answered: false, wrongItems: [] };
+  let matchState = { subMode: "colloc", selectedLeft: null, matchedKeys: {}, speedActive: false, speedTime: 60, speedScore: 0, speedTiles: [], speedSelected: null, speedTimerId: null };
+  let readingAnswers = {};
+  let readingChecked = false;
   let writingWords = [];
+  let autoPlay = { active: false, idx: 0, withEx: true, timerId: null };
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function updateStreak() {
+    const today = todayStr();
+    if (!state.lastStudyDate) {
+      state.streak = 1;
+      state.lastStudyDate = today;
+      saveState();
+      return;
+    }
+    if (state.lastStudyDate === today) return;
+    const prev = new Date(state.lastStudyDate + "T00:00:00");
+    const curr = new Date(today + "T00:00:00");
+    const diffDays = Math.round((curr - prev) / DAY_MS);
+    if (diffDays === 1) state.streak = (state.streak || 1) + 1;
+    else if (diffDays > 1) state.streak = 1;
+    state.lastStudyDate = today;
+    saveState();
+  }
 
   function loadState() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("topik2_vocab_app_v1") || "null");
       if (!saved) return JSON.parse(JSON.stringify(defaultState));
       return {
         ...defaultState,
         ...saved,
-        langs: { ...defaultState.langs, ...(saved.langs || {}) }
+        langs: { ...defaultState.langs, ...(saved.langs || {}) },
+        srs: saved.srs || {}
       };
     } catch {
       return JSON.parse(JSON.stringify(defaultState));
@@ -41,6 +76,21 @@
     } catch {}
   }
 
+  function stopBackgroundTimers() {
+    if (autoPlay.timerId) {
+      clearTimeout(autoPlay.timerId);
+      autoPlay.timerId = null;
+    }
+    autoPlay.active = false;
+    if (matchState.speedTimerId) {
+      clearInterval(matchState.speedTimerId);
+      matchState.speedTimerId = null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
   function showToast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
@@ -49,9 +99,10 @@
     el._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
-  function speakKorean(text) {
+  function speakKorean(text, onEnd) {
     if (!("speechSynthesis" in window)) {
       showToast("이 브라우저에서는 음성 읽기를 지원하지 않습니다.");
+      if (onEnd) onEnd();
       return;
     }
     window.speechSynthesis.cancel();
@@ -61,6 +112,7 @@
     const voices = window.speechSynthesis.getVoices();
     const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
     if (koVoice) utter.voice = koVoice;
+    if (onEnd) utter.onend = onEnd;
     window.speechSynthesis.speak(utter);
   }
 
@@ -76,16 +128,30 @@
     return window.TOPIK_VOCAB_DATA[day] || null;
   }
 
+  function getExtraData(day) {
+    return (window.TOPIK_EXTRA_DATA && window.TOPIK_EXTRA_DATA[day]) || null;
+  }
+
   function getAllLoadedWords() {
-    return Object.values(window.TOPIK_VOCAB_DATA).flatMap((d) => d.words);
+    return Object.entries(window.TOPIK_VOCAB_DATA).flatMap(([day, d]) =>
+      d.words.map((w) => ({ ...w, _day: Number(day) }))
+    );
+  }
+
+  function getDueSrsWords(scope = "all") {
+    const now = Date.now();
+    const pool =
+      scope === "day"
+        ? (getDayData(state.currentDay)?.words || []).map((w) => ({ ...w, _day: state.currentDay }))
+        : getAllLoadedWords();
+    return pool.filter((w) => {
+      const rec = state.srs[w.id];
+      return !rec || rec.nextDue <= now;
+    });
   }
 
   function highlightWordInExample(example, word) {
-    const stem = word.endsWith("하다")
-      ? word.slice(0, -2)
-      : word.endsWith("다")
-      ? word.slice(0, -1)
-      : word;
+    const stem = word.endsWith("하다") ? word.slice(0, -2) : word.endsWith("다") ? word.slice(0, -1) : word;
     const safeEx = escapeHtml(example);
     if (stem.length < 2) return safeEx;
     const regex = new RegExp(`(${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[가-힣]*)`, "g");
@@ -93,24 +159,40 @@
   }
 
   function makeClozeExample(example, word) {
-    const stem = word.endsWith("하다")
-      ? word.slice(0, -2)
-      : word.endsWith("다")
-      ? word.slice(0, -1)
-      : word;
+    const stem = word.endsWith("하다") ? word.slice(0, -2) : word.endsWith("다") ? word.slice(0, -1) : word;
     if (stem.length < 2) return example.replace(word, "( ______ )");
     const regex = new RegExp(`${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[가-힣]*`, "g");
     const replaced = example.replace(regex, "( ______ )");
     return replaced === example ? example.replace(word, "( ______ )") : replaced;
   }
 
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function getPrimaryMeaning(w) {
+    if (state.langs.uk && !state.langs.ko && !state.langs.en && !state.langs.ru) return w.uk;
+    if (state.langs.ru && !state.langs.ko && !state.langs.en) return w.ru;
+    if (state.langs.en && !state.langs.ko) return w.en;
+    return w.ko;
+  }
+
   function renderSidebar() {
     const allWords = getAllLoadedWords();
     const memCount = allWords.filter((w) => state.memorized[w.id]).length;
     const pct = allWords.length ? Math.round((memCount / allWords.length) * 100) : 0;
+    const dueCount = getDueSrsWords("all").length;
 
     document.getElementById("overallStats").textContent = `${memCount} / ${allWords.length}단어 (${pct}%)`;
     document.getElementById("overallBar").style.width = `${pct}%`;
+    document.getElementById("streakPill").textContent = `🔥 ${state.streak || 1}일 연속`;
+    document.getElementById("srsQuickBtn").textContent = `🔔 복습 ${dueCount}`;
+    document.getElementById("srsTabBadge").textContent = dueCount;
 
     const listEl = document.getElementById("dayList");
     const filtered = window.TOPIK_CURRICULUM.filter((item) => {
@@ -142,9 +224,16 @@
 
     listEl.querySelectorAll(".day-item").forEach((btn) => {
       btn.addEventListener("click", () => {
+        stopBackgroundTimers();
         state.currentDay = Number(btn.dataset.day);
         quizState.active = false;
+        matchState.selectedLeft = null;
+        matchState.matchedKeys = {};
+        matchState.speedActive = false;
+        readingAnswers = {};
+        readingChecked = false;
         writingWords = [];
+        srsState.queue = [];
         saveState();
         closeMobileSidebar();
         renderAll();
@@ -170,12 +259,17 @@
     const ws = document.getElementById("workspace");
     const data = getDayData(state.currentDay);
 
+    if (state.mode === "srs") {
+      renderSrsMode(ws);
+      return;
+    }
+
     if (!data) {
       const meta = window.TOPIK_CURRICULUM.find((c) => c.day === state.currentDay);
       ws.innerHTML = `
         <div class="empty-state">
           <h3>Day ${String(meta.day).padStart(2, "0")}. ${escapeHtml(meta.title)}</h3>
-          <p>이 일차의 30단어 데이터는 아직 <code>data.js</code>에 추가되지 않았습니다.<br/>
+          <p>이 일차의 30단어 데이터는 아직 준비 중입니다.<br/>
           현재 <strong>Day 01 ~ Day 03 (총 90단어)</strong>가 바로 학습 가능합니다!</p>
           <div style="margin-top:18px;">
             <button class="btn btn-primary" id="goDay1Btn">Day 01로 이동하기</button>
@@ -193,11 +287,50 @@
     if (state.mode === "study") renderStudyMode(ws, data);
     else if (state.mode === "flashcard") renderFlashcardMode(ws, data);
     else if (state.mode === "quiz") renderQuizMode(ws, data);
+    else if (state.mode === "match") renderMatchMode(ws, data);
+    else if (state.mode === "reading") renderReadingMode(ws, data);
     else if (state.mode === "writing") renderWritingMode(ws, data);
   }
 
-  /* ==================== 1. STUDY MODE ==================== */
+  /* ==================== 1. STUDY MODE (+ AUTO-PLAY + HANJA ROOTS) ==================== */
+  function runAutoPlayStep(words) {
+    if (!autoPlay.active || autoPlay.idx >= words.length) {
+      autoPlay.active = false;
+      const statusEl = document.getElementById("autoPlayStatus");
+      if (statusEl) statusEl.textContent = "자동 재생 완료";
+      const btn = document.getElementById("autoPlayBtn");
+      if (btn) btn.textContent = "▶ 전체 듣기 시작";
+      return;
+    }
+    const w = words[autoPlay.idx];
+    const statusEl = document.getElementById("autoPlayStatus");
+    if (statusEl) statusEl.textContent = `재생 중 (${autoPlay.idx + 1}/${words.length}): ${w.word}`;
+
+    speakKorean(w.word, () => {
+      if (!autoPlay.active) return;
+      if (autoPlay.withEx) {
+        autoPlay.timerId = setTimeout(() => {
+          if (!autoPlay.active) return;
+          speakKorean(w.ex, () => {
+            if (!autoPlay.active) return;
+            autoPlay.timerId = setTimeout(() => {
+              autoPlay.idx++;
+              runAutoPlayStep(words);
+            }, 1300);
+          });
+        }, 900);
+      } else {
+        autoPlay.timerId = setTimeout(() => {
+          autoPlay.idx++;
+          runAutoPlayStep(words);
+        }, 1500);
+      }
+    });
+  }
+
   function renderStudyMode(ws, data) {
+    const extra = getExtraData(state.currentDay);
+    const wordNotes = (extra && extra.wordNotes) || {};
     const q = searchQuery.trim().toLowerCase();
     const filtered = data.words.filter((w) => {
       if (statusFilter === "learned" && !state.memorized[w.id]) return false;
@@ -214,6 +347,17 @@
     });
 
     ws.innerHTML = `
+      <div class="autoplay-bar">
+        <div class="autoplay-info">
+          <span>🎧</span>
+          <span id="autoPlayStatus">${autoPlay.active ? "재생 중..." : "이동 중 자동 듣기 모드 (단어 + 예문 연속 재생)"}</span>
+        </div>
+        <div class="autoplay-controls">
+          <button class="btn-dark ${autoPlay.withEx ? "active" : ""}" id="toggleAutoEx">예문 포함: ${autoPlay.withEx ? "ON" : "OFF"}</button>
+          <button class="btn-dark active" id="autoPlayBtn">${autoPlay.active ? "⏹ 정지" : "▶ 전체 듣기 시작"}</button>
+        </div>
+      </div>
+
       <div class="controls-bar">
         <input type="text" class="search-box" id="searchInput" placeholder="단어 또는 뜻 검색 (한/EN/RU/UK)..." value="${escapeHtml(searchQuery)}" />
         <div class="filter-group">
@@ -229,9 +373,10 @@
           ? `<div class="empty-state"><h3>조건에 맞는 단어가 없습니다.</h3><p>검색어나 필터를 변경해 보세요.</p></div>`
           : `<div class="word-grid">
               ${filtered
-                .map((w, idx) => {
+                .map((w) => {
                   const isMem = !!state.memorized[w.id];
                   const isStar = !!state.starred[w.id];
+                  const note = wordNotes[w.id];
                   return `
                     <article class="word-card ${isMem ? "memorized" : ""}">
                       <div class="card-top">
@@ -252,6 +397,14 @@
                         ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span>${escapeHtml(w.ru)}</span></div>` : ""}
                         ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span>${escapeHtml(w.uk)}</span></div>` : ""}
                       </div>
+                      ${
+                        note
+                          ? `<div class="syn-ant-row">
+                               ${note.syn ? `<span class="syn-pill">유의어: ${escapeHtml(note.syn)}</span>` : ""}
+                               ${note.ant ? `<span class="ant-pill">반의어: ${escapeHtml(note.ant)}</span>` : ""}
+                             </div>`
+                          : ""
+                      }
                       ${
                         state.langs.ex
                           ? `<div class="example-box">
@@ -277,7 +430,50 @@
              </section>`
           : ""
       }
+
+      ${
+        extra && extra.hanjaRoots && extra.hanjaRoots.length
+          ? `<section class="collocation-box">
+               <h3>🌱 한자어 어근 확장 (Word Family) — 뿌리 하나로 5단어 연결하기</h3>
+               <div class="hanja-grid">
+                 ${extra.hanjaRoots
+                   .map(
+                     (h) => `
+                       <div class="hanja-card">
+                         <div class="hanja-head">
+                           <span class="hanja-root">${escapeHtml(h.root)}</span>
+                           <span class="hanja-meaning">${escapeHtml(h.meaning)}</span>
+                         </div>
+                         <div class="hanja-words">
+                           ${h.words.map((hw) => `<span class="hanja-word-chip">${escapeHtml(hw)}</span>`).join("")}
+                         </div>
+                         <div class="hanja-note">${escapeHtml(h.note)}</div>
+                       </div>
+                     `
+                   )
+                   .join("")}
+               </div>
+             </section>`
+          : ""
+      }
     `;
+
+    document.getElementById("toggleAutoEx").addEventListener("click", () => {
+      autoPlay.withEx = !autoPlay.withEx;
+      renderStudyMode(ws, data);
+    });
+
+    document.getElementById("autoPlayBtn").addEventListener("click", () => {
+      if (autoPlay.active) {
+        stopBackgroundTimers();
+        renderStudyMode(ws, data);
+      } else {
+        autoPlay.active = true;
+        autoPlay.idx = 0;
+        document.getElementById("autoPlayBtn").textContent = "⏹ 정지";
+        runAutoPlayStep(filtered.length ? filtered : data.words);
+      }
+    });
 
     const searchInput = document.getElementById("searchInput");
     searchInput.addEventListener("input", (e) => {
@@ -321,7 +517,141 @@
     });
   }
 
-  /* ==================== 2. FLASHCARD MODE ==================== */
+  /* ==================== 2. SRS SPACED REPETITION MODE ==================== */
+  function renderSrsMode(ws) {
+    if (srsState.queue.length === 0) {
+      srsState.queue = shuffle(getDueSrsWords(srsState.scope));
+      srsState.flipped = false;
+    }
+
+    const totalDueDay = getDueSrsWords("day").length;
+    const totalDueAll = getDueSrsWords("all").length;
+
+    if (srsState.queue.length === 0) {
+      ws.innerHTML = `
+        <div class="flashcard-wrap">
+          <div class="fc-controls">
+            <div class="filter-group">
+              <button class="pill-btn ${srsState.scope === "day" ? "active" : ""}" data-srs-scope="day">Day ${String(state.currentDay).padStart(2, "0")} (${totalDueDay})</button>
+              <button class="pill-btn ${srsState.scope === "all" ? "active" : ""}" data-srs-scope="all">전체 누적 (${totalDueAll})</button>
+            </div>
+          </div>
+          <div class="empty-state">
+            <h3>오늘 복습할 SRS 단어를 모두 완료했습니다! 🎉</h3>
+            <p>망각곡선에 따라 내일(1일), 3일 뒤, 7일 뒤에 자동으로 다시 나타납니다.</p>
+            <div style="margin-top:16px;">
+              <button class="btn" id="resetSrsDayBtn">현재 Day 복습 기록 초기화</button>
+            </div>
+          </div>
+        </div>
+      `;
+      ws.querySelectorAll("[data-srs-scope]").forEach((b) =>
+        b.addEventListener("click", () => {
+          srsState.scope = b.dataset.srsScope;
+          srsState.queue = [];
+          renderSrsMode(ws);
+        })
+      );
+      document.getElementById("resetSrsDayBtn").addEventListener("click", () => {
+        const dayWords = getDayData(state.currentDay)?.words || [];
+        dayWords.forEach((w) => delete state.srs[w.id]);
+        saveState();
+        srsState.queue = [];
+        renderSidebar();
+        renderSrsMode(ws);
+      });
+      return;
+    }
+
+    const card = srsState.queue[0];
+
+    ws.innerHTML = `
+      <div class="flashcard-wrap">
+        <div class="fc-controls">
+          <div class="filter-group">
+            <button class="pill-btn ${srsState.scope === "day" ? "active" : ""}" data-srs-scope="day">Day ${String(state.currentDay).padStart(2, "0")} (${totalDueDay})</button>
+            <button class="pill-btn ${srsState.scope === "all" ? "active" : ""}" data-srs-scope="all">전체 누적 (${totalDueAll})</button>
+          </div>
+          <span style="font-size:13px; font-weight:700; color:var(--accent);">남은 복습: ${srsState.queue.length}단어</span>
+        </div>
+
+        <div class="fc-stage" id="srsStage">
+          <div class="fc-card ${srsState.flipped ? "flipped" : ""}" id="srsCard">
+            <div class="fc-face fc-front">
+              <span class="pos-tag">Day ${String(card._day || state.currentDay).padStart(2, "0")} · ${escapeHtml(card.pos)}</span>
+              <div class="fc-word">${escapeHtml(card.word)}</div>
+              <button class="btn" id="srsSpeakBtn" style="margin-top:8px;">🔊 발음 듣기</button>
+              <div class="fc-hint">카드를 클릭해서 뜻을 확인하고 난이도를 선택하세요</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:23px;">${escapeHtml(card.word)} <span class="pos-tag">${escapeHtml(card.pos)}</span></strong>
+                <button class="icon-btn" id="srsBackSpeak">🔊</button>
+              </div>
+              <div class="fc-back-meanings">
+                ${state.langs.ko ? `<div class="meaning-ko">${escapeHtml(card.ko)}</div>` : ""}
+                ${state.langs.en ? `<div class="meaning-row"><span class="lang-tag en">EN</span><span>${escapeHtml(card.en)}</span></div>` : ""}
+                ${state.langs.ru ? `<div class="meaning-row"><span class="lang-tag ru">RU</span><span>${escapeHtml(card.ru)}</span></div>` : ""}
+                ${state.langs.uk ? `<div class="meaning-row"><span class="lang-tag uk">UK</span><span>${escapeHtml(card.uk)}</span></div>` : ""}
+              </div>
+              <div class="example-box" style="width:100%; text-align:left;">
+                <span>${highlightWordInExample(card.ex, card.word)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="srs-rate-grid">
+          <button class="srs-btn again" data-days="0"><span>다시 보기</span><small>오늘 바로</small></button>
+          <button class="srs-btn hard" data-days="1"><span>어려움</span><small>1일 뒤</small></button>
+          <button class="srs-btn good" data-days="3"><span>보통</span><small>3일 뒤</small></button>
+          <button class="srs-btn easy" data-days="7"><span>쉬움 ✓</span><small>7일 뒤</small></button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("srsStage").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      srsState.flipped = !srsState.flipped;
+      document.getElementById("srsCard").classList.toggle("flipped", srsState.flipped);
+    });
+    document.getElementById("srsSpeakBtn").addEventListener("click", () => speakKorean(card.word));
+    document.getElementById("srsBackSpeak").addEventListener("click", () => speakKorean(card.ex));
+
+    ws.querySelectorAll("[data-srs-scope]").forEach((b) =>
+      b.addEventListener("click", () => {
+        srsState.scope = b.dataset.srsScope;
+        srsState.queue = [];
+        renderSrsMode(ws);
+      })
+    );
+
+    ws.querySelectorAll(".srs-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const days = Number(btn.dataset.days);
+        const current = srsState.queue.shift();
+        if (days === 0) {
+          srsState.queue.push(current);
+          state.srs[current.id] = { nextDue: Date.now(), interval: 0, reps: 0 };
+          showToast("잠시 후 다시 나옵니다 🔁");
+        } else {
+          state.srs[current.id] = {
+            nextDue: Date.now() + days * DAY_MS,
+            interval: days,
+            reps: ((state.srs[current.id] && state.srs[current.id].reps) || 0) + 1
+          };
+          if (days >= 3) state.memorized[current.id] = true;
+          showToast(`${days}일 뒤 복습 예약 완료!`);
+        }
+        saveState();
+        srsState.flipped = false;
+        renderSidebar();
+        renderSrsMode(ws);
+      });
+    });
+  }
+
+  /* ==================== 3. FLASHCARD MODE ==================== */
   function buildFlashcardList(data) {
     let list = [...data.words];
     if (fcState.filter === "unlearned") list = list.filter((w) => !state.memorized[w.id]);
@@ -494,16 +824,7 @@
     });
   }
 
-  /* ==================== 3. QUIZ MODE ==================== */
-  function shuffle(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
+  /* ==================== 4. QUIZ MODE (+ AUDIO-FIRST LISTENING QUIZ) ==================== */
   function startQuiz(data, customPool = null) {
     const pool = customPool ? shuffle(customPool) : shuffle(data.words).slice(0, Math.min(quizState.count, data.words.length));
     const questions = pool.map((target) => {
@@ -533,11 +854,15 @@
         <div class="quiz-wrap">
           <div class="quiz-setup">
             <h2>✍️ Day ${String(state.currentDay).padStart(2, "0")} 실전 퀴즈</h2>
-            <p>원하는 유형과 문항 수를 선택해 바로 테스트해 보세요. ${best ? `<strong>(최고 기록: ${best}%)</strong>` : ""}</p>
+            <p>원하는 유형과 문항 수를 선택해 테스트해 보세요. ${best ? `<strong>(최고 기록: ${best}%)</strong>` : ""}</p>
             <div class="quiz-options-grid">
               <button class="quiz-type-card ${quizState.type === "mixed" ? "selected" : ""}" data-qtype="mixed">
                 <strong>🎯 종합 실전 퀴즈</strong>
                 <span>뜻 연결 + 빈칸 추론 혼합</span>
+              </button>
+              <button class="quiz-type-card ${quizState.type === "audio" ? "selected" : ""}" data-qtype="audio">
+                <strong>🎧 듣기 전용 퀴즈</strong>
+                <span>글자 없이 소리만 듣고 뜻 맞추기</span>
               </button>
               <button class="quiz-type-card ${quizState.type === "cloze" ? "selected" : ""}" data-qtype="cloze">
                 <strong>📄 예문 빈칸 채우기</strong>
@@ -545,7 +870,7 @@
               </button>
               <button class="quiz-type-card ${quizState.type === "typing" ? "selected" : ""}" data-qtype="typing">
                 <strong>⌨️ 직접 타이핑 연습</strong>
-                <span>뜻과 예문을 보고 한국어 직접 입력</span>
+                <span>뜻과 예문을 보고 한국어 입력</span>
               </button>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -575,7 +900,6 @@
       return;
     }
 
-    // Finished Screen
     if (quizState.idx >= quizState.questions.length) {
       const pct = Math.round((quizState.score / quizState.questions.length) * 100);
       if (!state.quizBest[state.currentDay] || pct > state.quizBest[state.currentDay]) {
@@ -596,10 +920,7 @@
                 ? `<div style="text-align:left; background:var(--surface-soft); padding:14px 16px; border-radius:12px; margin-bottom:18px;">
                      <strong style="font-size:13.5px; display:block; margin-bottom:8px;">❌ 오답 노트 (${quizState.wrongItems.length}개)</strong>
                      ${quizState.wrongItems
-                       .map(
-                         (w) =>
-                           `<div style="font-size:13px; margin-bottom:4px;"><b>${escapeHtml(w.word)}</b> — ${escapeHtml(w.ko)} (${escapeHtml(w.en)})</div>`
-                       )
+                       .map((w) => `<div style="font-size:13px; margin-bottom:4px;"><b>${escapeHtml(w.word)}</b> — ${escapeHtml(w.ko)} (${escapeHtml(w.en)})</div>`)
                        .join("")}
                    </div>`
                 : ""
@@ -627,15 +948,16 @@
     let promptHtml = "";
     let subHtml = "";
 
-    if (q.qType === "meaning2ko") {
+    if (q.qType === "audio") {
+      promptHtml = `<button class="btn btn-primary" id="audioPromptBtn" style="font-size:16px; padding:12px 22px;">🔊 발음 듣기 (클릭)</button>`;
+      subHtml = "글자를 보지 않고 소리만 듣고 알맞은 뜻을 고르세요.";
+    } else if (q.qType === "meaning2ko") {
       promptHtml = escapeHtml(w.ko);
       subHtml = [
         state.langs.en ? `EN: ${escapeHtml(w.en)}` : "",
         state.langs.ru ? `RU: ${escapeHtml(w.ru)}` : "",
         state.langs.uk ? `UK: ${escapeHtml(w.uk)}` : ""
-      ]
-        .filter(Boolean)
-        .join(" · ");
+      ].filter(Boolean).join(" · ");
     } else if (q.qType === "ko2meaning") {
       promptHtml = `${escapeHtml(w.word)} <span class="pos-tag">${escapeHtml(w.pos)}</span>`;
       subHtml = "알맞은 뜻을 고르세요.";
@@ -655,7 +977,7 @@
             <span>현재 점수: ${quizState.score}점</span>
           </div>
           <div class="progress-track" style="margin-bottom:18px;">
-            <div class="progress-fill" style="width:${Math.round(((quizState.idx) / quizState.questions.length) * 100)}%"></div>
+            <div class="progress-fill" style="width:${Math.round((quizState.idx / quizState.questions.length) * 100)}%"></div>
           </div>
 
           <div class="quiz-prompt">${promptHtml}</div>
@@ -664,13 +986,16 @@
           ${
             q.qType === "typing"
               ? `<div class="typing-row">
-                   <input type="text" class="typing-input" id="typingInput" placeholder="한국어 표제어를 입력하세요 (예: 배려하다)" autocomplete="off" />
+                   <input type="text" class="typing-input" id="typingInput" placeholder="한국어 표제어를 입력하세요" autocomplete="off" />
                    <button class="btn btn-primary" id="checkTypingBtn">확인</button>
                  </div>`
               : `<div class="choice-list" id="choiceList">
                    ${q.options
                      .map((opt, i) => {
-                       const label = q.qType === "ko2meaning" ? `${escapeHtml(opt.ko)} (${escapeHtml(opt.en)})` : `${escapeHtml(opt.word)} (${escapeHtml(opt.pos)})`;
+                       const label =
+                         q.qType === "ko2meaning" || q.qType === "audio"
+                           ? `${escapeHtml(opt.ko)} (${escapeHtml(opt.en)})`
+                           : `${escapeHtml(opt.word)} (${escapeHtml(opt.pos)})`;
                        return `<button class="choice-btn" data-id="${opt.id}">${i + 1}. ${label}</button>`;
                      })
                      .join("")}
@@ -682,13 +1007,20 @@
       </div>
     `;
 
+    if (q.qType === "audio") {
+      setTimeout(() => speakKorean(w.word), 150);
+      document.getElementById("audioPromptBtn").addEventListener("click", () => speakKorean(w.word));
+    }
+
     function handleAnswer(isCorrect) {
       if (quizState.answered) return;
       quizState.answered = true;
-      if (isCorrect) {
-        quizState.score++;
-      } else {
+      if (isCorrect) quizState.score++;
+      else {
         quizState.wrongItems.push(w);
+        state.srs[w.id] = { nextDue: Date.now(), interval: 0, reps: 0 };
+        saveState();
+        renderSidebar();
       }
 
       const fb = document.getElementById("quizFeedback");
@@ -741,7 +1073,295 @@
     }
   }
 
-  /* ==================== 4. WRITING LAB MODE ==================== */
+  /* ==================== 5. MATCHING GAMES (COLLOCATION + 60s SPEED MATCH) ==================== */
+  function dealSpeedBoard(data) {
+    const picked = shuffle(data.words).slice(0, 6);
+    const tiles = [];
+    picked.forEach((w) => {
+      tiles.push({ uid: `${w.id}_k`, pairId: w.id, text: w.word, sub: w.pos, matched: false });
+      tiles.push({ uid: `${w.id}_m`, pairId: w.id, text: getPrimaryMeaning(w), sub: w.en, matched: false });
+    });
+    matchState.speedTiles = shuffle(tiles);
+    matchState.speedSelected = null;
+  }
+
+  function renderMatchMode(ws, data) {
+    const extra = getExtraData(state.currentDay);
+    const pairs = (extra && extra.collocationPairs) || [];
+
+    ws.innerHTML = `
+      <div class="match-wrap">
+        <div class="match-header">
+          <div class="filter-group">
+            <button class="pill-btn ${matchState.subMode === "colloc" ? "active" : ""}" data-mmode="colloc">🔗 연어 짝짓기</button>
+            <button class="pill-btn ${matchState.subMode === "speed" ? "active" : ""}" data-mmode="speed">⚡ 60초 스피드 매칭 (최고: ${state.speedBest}쌍)</button>
+          </div>
+          ${
+            matchState.subMode === "colloc"
+              ? `<button class="btn" id="resetCollocBtn">🔄 다시 섞기</button>`
+              : matchState.speedActive
+              ? `<span class="timer-pill" id="speedTimer">⏱ ${matchState.speedTime}초 · ${matchState.speedScore}쌍</span>`
+              : `<button class="btn btn-primary" id="startSpeedBtn">⚡ 60초 게임 시작</button>`
+          }
+        </div>
+        <div id="matchBoardArea"></div>
+      </div>
+    `;
+
+    ws.querySelectorAll("[data-mmode]").forEach((b) =>
+      b.addEventListener("click", () => {
+        stopBackgroundTimers();
+        matchState.speedActive = false;
+        matchState.subMode = b.dataset.mmode;
+        renderMatchMode(ws, data);
+      })
+    );
+
+    const area = document.getElementById("matchBoardArea");
+
+    if (matchState.subMode === "colloc") {
+      if (!matchState._shuffledRight || matchState._day !== state.currentDay) {
+        matchState._day = state.currentDay;
+        matchState._shuffledRight = shuffle(pairs.map((p, i) => ({ ...p, idx: i })));
+      }
+      const matchedCount = Object.keys(matchState.matchedKeys).length;
+
+      area.innerHTML = `
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">
+          왼쪽 표현과 자연스럽게 이어지는 오른쪽 동사를 연결해 보세요. (${matchedCount} / ${pairs.length} 완료)
+        </p>
+        <div class="colloc-board">
+          <div class="colloc-col">
+            ${pairs
+              .map((p, i) => {
+                const isMatched = !!matchState.matchedKeys[i];
+                const isSel = matchState.selectedLeft === i;
+                return `<button class="match-tile ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""}" data-left="${i}" ${isMatched ? "disabled" : ""}>${escapeHtml(p.left)}</button>`;
+              })
+              .join("")}
+          </div>
+          <div class="colloc-col">
+            ${matchState._shuffledRight
+              .map((p) => {
+                const isMatched = !!matchState.matchedKeys[p.idx];
+                return `<button class="match-tile ${isMatched ? "matched" : ""}" data-right="${p.idx}" ${isMatched ? "disabled" : ""}>
+                  <span>${escapeHtml(p.right)}</span>
+                  ${isMatched ? `<small style="font-weight:500; opacity:0.85;">${escapeHtml(p.meaning)}</small>` : ""}
+                </button>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("resetCollocBtn").addEventListener("click", () => {
+        matchState.selectedLeft = null;
+        matchState.matchedKeys = {};
+        matchState._shuffledRight = shuffle(pairs.map((p, i) => ({ ...p, idx: i })));
+        renderMatchMode(ws, data);
+      });
+
+      area.querySelectorAll("[data-left]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          matchState.selectedLeft = Number(btn.dataset.left);
+          renderMatchMode(ws, data);
+        });
+      });
+
+      area.querySelectorAll("[data-right]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (matchState.selectedLeft === null) {
+            showToast("먼저 왼쪽 표현을 선택하세요!");
+            return;
+          }
+          const rightIdx = Number(btn.dataset.right);
+          if (rightIdx === matchState.selectedLeft) {
+            matchState.matchedKeys[rightIdx] = true;
+            matchState.selectedLeft = null;
+            speakKorean(`${pairs[rightIdx].left} ${pairs[rightIdx].right}`);
+            if (Object.keys(matchState.matchedKeys).length === pairs.length) {
+              showToast("모든 연어 짝짓기 완료! 🎉");
+            }
+            renderMatchMode(ws, data);
+          } else {
+            btn.classList.add("wrong-flash");
+            setTimeout(() => btn.classList.remove("wrong-flash"), 450);
+            showToast("다시 생각해 보세요!");
+          }
+        });
+      });
+    } else {
+      // 60s Speed Match
+      if (!matchState.speedActive) {
+        area.innerHTML = `
+          <div class="empty-state">
+            <h3>⚡ 60초 스피드 카드 매칭</h3>
+            <p>제한 시간 60초 안에 한국어 단어와 뜻을 최대한 많이 짝지어 보세요!<br/>
+            현재 최고 기록: <strong>${state.speedBest}쌍</strong></p>
+            <div style="margin-top:16px;">
+              <button class="btn btn-primary" id="startSpeedBtn2">게임 시작하기</button>
+            </div>
+          </div>
+        `;
+        const startFn = () => {
+          matchState.speedActive = true;
+          matchState.speedTime = 60;
+          matchState.speedScore = 0;
+          dealSpeedBoard(data);
+          renderMatchMode(ws, data);
+          matchState.speedTimerId = setInterval(() => {
+            matchState.speedTime--;
+            const pill = document.getElementById("speedTimer");
+            if (pill) pill.textContent = `⏱ ${matchState.speedTime}초 · ${matchState.speedScore}쌍`;
+            if (matchState.speedTime <= 0) {
+              clearInterval(matchState.speedTimerId);
+              matchState.speedTimerId = null;
+              matchState.speedActive = false;
+              if (matchState.speedScore > state.speedBest) {
+                state.speedBest = matchState.speedScore;
+                saveState();
+                showToast(`신기록 달성! ${matchState.speedScore}쌍 🎉`);
+              } else {
+                showToast(`타임오버! 총 ${matchState.speedScore}쌍 성공`);
+              }
+              renderMatchMode(ws, data);
+            }
+          }, 1000);
+        };
+        document.getElementById("startSpeedBtn").addEventListener("click", startFn);
+        document.getElementById("startSpeedBtn2").addEventListener("click", startFn);
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="speed-grid">
+          ${matchState.speedTiles
+            .map((t) => {
+              const isSel = matchState.speedSelected && matchState.speedSelected.uid === t.uid;
+              return `<button class="match-tile ${t.matched ? "matched" : ""} ${isSel ? "selected" : ""}" data-uid="${t.uid}" ${t.matched ? "disabled" : ""}>
+                <span>${escapeHtml(t.text)}</span>
+                ${t.sub && t.uid.endsWith("_k") ? `<small style="font-size:11px; color:var(--text-light);">${escapeHtml(t.sub)}</small>` : ""}
+              </button>`;
+            })
+            .join("")}
+        </div>
+      `;
+
+      area.querySelectorAll("[data-uid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tile = matchState.speedTiles.find((t) => t.uid === btn.dataset.uid);
+          if (!tile || tile.matched) return;
+
+          if (!matchState.speedSelected) {
+            matchState.speedSelected = tile;
+            renderMatchMode(ws, data);
+            return;
+          }
+          if (matchState.speedSelected.uid === tile.uid) {
+            matchState.speedSelected = null;
+            renderMatchMode(ws, data);
+            return;
+          }
+
+          if (matchState.speedSelected.pairId === tile.pairId) {
+            matchState.speedSelected.matched = true;
+            tile.matched = true;
+            matchState.speedSelected = null;
+            matchState.speedScore++;
+            if (matchState.speedTiles.every((t) => t.matched)) {
+              dealSpeedBoard(data);
+            }
+            renderMatchMode(ws, data);
+          } else {
+            matchState.speedSelected = null;
+            btn.classList.add("wrong-flash");
+            setTimeout(() => renderMatchMode(ws, data), 260);
+          }
+        });
+      });
+    }
+  }
+
+  /* ==================== 6. MINI READING CLOZE MODE ==================== */
+  function renderReadingMode(ws, data) {
+    const extra = getExtraData(state.currentDay);
+    const reading = extra && extra.miniReading;
+
+    if (!reading) {
+      ws.innerHTML = `<div class="empty-state"><h3>미니 독해 지문이 준비 중입니다.</h3></div>`;
+      return;
+    }
+
+    let blankIdx = 0;
+    const passageHtml = reading.segments
+      .map((seg) => {
+        if (typeof seg === "string") return escapeHtml(seg);
+        const idx = blankIdx++;
+        const chosen = readingAnswers[idx] || "";
+        let cls = "";
+        if (readingChecked) {
+          cls = chosen === seg.answer ? "correct" : "wrong";
+        }
+        return `<select class="cloze-select ${cls}" data-bidx="${idx}">
+          <option value="">( 빈칸 ${idx + 1} )</option>
+          ${seg.options
+            .map((opt) => `<option value="${escapeHtml(opt)}" ${chosen === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`)
+            .join("")}
+        </select>`;
+      })
+      .join("");
+
+    const blanks = reading.segments.filter((s) => typeof s !== "string");
+    const correctCount = blanks.filter((b, i) => readingAnswers[i] === b.answer).length;
+
+    ws.innerHTML = `
+      <div class="reading-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="level-tag">TOPIK II 문맥 독해</span>
+            <h2 style="font-size:20px; margin-top:6px;">📰 ${escapeHtml(reading.title)}</h2>
+          </div>
+          <button class="btn" id="readAllAudioBtn">🔊 지문 전체 듣기</button>
+        </div>
+
+        <div class="reading-passage">${passageHtml}</div>
+
+        ${
+          readingChecked
+            ? `<div class="feedback-banner ${correctCount === blanks.length ? "ok" : "err"}" style="margin-bottom:14px;">
+                 채점 결과: <strong>${correctCount} / ${blanks.length} 정답</strong>
+                 ${correctCount < blanks.length ? `<div style="margin-top:4px; font-weight:500;">정답 순서: ${blanks.map((b, i) => `(${i + 1}) ${b.answer}`).join(" · ")}</div>` : " — 완벽합니다! 🎉"}
+               </div>`
+            : ""
+        }
+
+        <div class="fc-nav" style="justify-content:flex-start;">
+          <button class="btn btn-primary" id="checkReadingBtn">채점하기</button>
+          <button class="btn" id="resetReadingBtn">다시 풀기</button>
+        </div>
+      </div>
+    `;
+
+    ws.querySelectorAll(".cloze-select").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        readingAnswers[Number(sel.dataset.bidx)] = sel.value;
+        readingChecked = false;
+      });
+    });
+
+    document.getElementById("readAllAudioBtn").addEventListener("click", () => speakKorean(reading.fullText));
+    document.getElementById("checkReadingBtn").addEventListener("click", () => {
+      readingChecked = true;
+      renderReadingMode(ws, data);
+    });
+    document.getElementById("resetReadingBtn").addEventListener("click", () => {
+      readingAnswers = {};
+      readingChecked = false;
+      renderReadingMode(ws, data);
+    });
+  }
+
+  /* ==================== 7. WRITING LAB MODE ==================== */
   function renderWritingMode(ws, data) {
     if (writingWords.length !== 3) {
       writingWords = shuffle(data.words).slice(0, 3);
@@ -826,6 +1446,16 @@
     document.getElementById("menuToggle").addEventListener("click", openMobileSidebar);
     document.getElementById("backdrop").addEventListener("click", closeMobileSidebar);
 
+    document.getElementById("srsQuickBtn").addEventListener("click", () => {
+      stopBackgroundTimers();
+      state.mode = "srs";
+      srsState.scope = "all";
+      srsState.queue = [];
+      saveState();
+      closeMobileSidebar();
+      renderAll();
+    });
+
     document.querySelectorAll("#phaseFilter .phase-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.phaseFilter = btn.dataset.phase;
@@ -847,15 +1477,17 @@
 
     document.querySelectorAll("#modeTabs .mode-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
+        stopBackgroundTimers();
         state.mode = tab.dataset.mode;
         quizState.active = false;
+        matchState.speedActive = false;
+        if (state.mode === "srs") srsState.queue = [];
         saveState();
         renderTopbar();
         renderWorkspace();
       });
     });
 
-    // Keyboard shortcuts for flashcard mode
     document.addEventListener("keydown", (e) => {
       if (state.mode !== "flashcard") return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
