@@ -701,11 +701,73 @@
         </div>
       </div>
 
+      <div id="studyCardsArea"></div>
+
       ${
-        filtered.length === 0
+        data.collocations && data.collocations.length
+          ? `<section class="collocation-box">
+               <h3>${escapeHtml(t("collocTitle"))}</h3>
+               <div class="collocation-list">
+                 ${data.collocations.map((c) => `<span class="collocation-chip">${escapeHtml(c)}</span>`).join("")}
+               </div>
+             </section>`
+          : ""
+      }
+
+      ${
+        extra && extra.hanjaRoots && extra.hanjaRoots.length
+          ? `<section class="collocation-box">
+               <h3>${escapeHtml(t("hanjaTitle"))}</h3>
+               <div class="hanja-grid">
+                 ${extra.hanjaRoots
+                   .map(
+                     (h) => `
+                       <div class="hanja-card">
+                         <div class="hanja-head">
+                           <span class="hanja-root">${escapeHtml(h.root)}</span>
+                           <span class="hanja-meaning">${escapeHtml(h.meaning)}</span>
+                         </div>
+                         <div class="hanja-words">
+                           ${h.words.map((hw) => `<span class="hanja-word-chip">${escapeHtml(hw)}</span>`).join("")}
+                         </div>
+                         <div class="hanja-note">${escapeHtml(h.note)}</div>
+                       </div>
+                     `
+                   )
+                   .join("")}
+               </div>
+             </section>`
+          : ""
+      }
+    `;
+
+    function getFilteredWords() {
+      const q = searchQuery.trim().toLowerCase();
+      return data.words.filter((w) => {
+        if (statusFilter === "learned" && !state.memorized[w.id]) return false;
+        if (statusFilter === "unlearned" && state.memorized[w.id]) return false;
+        if (statusFilter === "starred" && !state.starred[w.id]) return false;
+        if (!q) return true;
+        return (
+          w.word.toLowerCase().includes(q) ||
+          w.ko.toLowerCase().includes(q) ||
+          w.en.toLowerCase().includes(q) ||
+          w.ru.toLowerCase().includes(q) ||
+          w.uk.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderStudyCards() {
+      const cardsArea = document.getElementById("studyCardsArea");
+      if (!cardsArea) return;
+      const curFiltered = getFilteredWords();
+
+      cardsArea.innerHTML =
+        curFiltered.length === 0
           ? `<div class="empty-state"><h3>조건에 맞는 단어가 없습니다.</h3><p>검색어나 필터를 변경해 보세요.</p></div>`
           : `<div class="word-grid">
-              ${filtered
+              ${curFiltered
                 .map((w) => {
                   const isMem = !!state.memorized[w.id];
                   const isStar = !!state.starred[w.id];
@@ -750,46 +812,32 @@
                   `;
                 })
                 .join("")}
-            </div>`
-      }
+            </div>`;
 
-      ${
-        data.collocations && data.collocations.length
-          ? `<section class="collocation-box">
-               <h3>${escapeHtml(t("collocTitle"))}</h3>
-               <div class="collocation-list">
-                 ${data.collocations.map((c) => `<span class="collocation-chip">${escapeHtml(c)}</span>`).join("")}
-               </div>
-             </section>`
-          : ""
-      }
+      cardsArea.querySelectorAll(".speak-word").forEach((btn) => {
+        btn.addEventListener("click", () => playAudioKey(btn.dataset.audio));
+      });
+      cardsArea.querySelectorAll(".toggle-mem").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state.memorized[id] = !state.memorized[id];
+          saveState();
+          renderSidebar();
+          renderStudyCards();
+        });
+      });
+      cardsArea.querySelectorAll(".toggle-star").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state.starred[id] = !state.starred[id];
+          saveState();
+          renderSidebar();
+          renderStudyCards();
+        });
+      });
+    }
 
-      ${
-        extra && extra.hanjaRoots && extra.hanjaRoots.length
-          ? `<section class="collocation-box">
-               <h3>${escapeHtml(t("hanjaTitle"))}</h3>
-               <div class="hanja-grid">
-                 ${extra.hanjaRoots
-                   .map(
-                     (h) => `
-                       <div class="hanja-card">
-                         <div class="hanja-head">
-                           <span class="hanja-root">${escapeHtml(h.root)}</span>
-                           <span class="hanja-meaning">${escapeHtml(h.meaning)}</span>
-                         </div>
-                         <div class="hanja-words">
-                           ${h.words.map((hw) => `<span class="hanja-word-chip">${escapeHtml(hw)}</span>`).join("")}
-                         </div>
-                         <div class="hanja-note">${escapeHtml(h.note)}</div>
-                       </div>
-                     `
-                   )
-                   .join("")}
-               </div>
-             </section>`
-          : ""
-      }
-    `;
+    renderStudyCards();
 
     document.getElementById("toggleAutoEx").addEventListener("click", () => {
       autoPlay.withEx = !autoPlay.withEx;
@@ -803,8 +851,9 @@
       } else {
         autoPlay.active = true;
         autoPlay.idx = 0;
-        document.getElementById("autoPlayBtn").textContent = "⏹ 정지";
-        runAutoPlayStep(filtered.length ? filtered : data.words);
+        document.getElementById("autoPlayBtn").textContent = t("autoPlayStop");
+        const curFiltered = getFilteredWords();
+        runAutoPlayStep(curFiltered.length ? curFiltered : data.words);
       }
     });
 
@@ -813,48 +862,22 @@
         const lang = chip.dataset.lang;
         state.langs[lang] = !state.langs[lang];
         saveState();
-        renderStudyMode(ws, data);
+        chip.classList.toggle("active", !!state.langs[lang]);
+        renderStudyCards();
       });
     });
 
     const searchInput = document.getElementById("searchInput");
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderStudyMode(ws, data);
-      const nextInput = document.getElementById("searchInput");
-      if (nextInput) {
-        nextInput.focus();
-        nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
-      }
+      renderStudyCards();
     });
 
     ws.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         statusFilter = btn.dataset.filter;
-        renderStudyMode(ws, data);
-      });
-    });
-
-    ws.querySelectorAll(".speak-word").forEach((btn) => {
-      btn.addEventListener("click", () => playAudioKey(btn.dataset.audio));
-    });
-
-    ws.querySelectorAll(".toggle-mem").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.id;
-        state.memorized[id] = !state.memorized[id];
-        saveState();
-        renderSidebar();
-        renderStudyMode(ws, data);
-      });
-    });
-
-    ws.querySelectorAll(".toggle-star").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.id;
-        state.starred[id] = !state.starred[id];
-        saveState();
-        renderStudyMode(ws, data);
+        ws.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderStudyCards();
       });
     });
   }
