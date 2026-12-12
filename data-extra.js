@@ -213,5 +213,212 @@ window.TOPIK_EXTRA_DATA = {
       d3_29: { syn: "성급하다", ant: "신중하다" },
       d3_30: { syn: "소박하다", ant: "오만하다" }
     }
+  },
+
+  4: {
+    collocationPairs: [
+      { left: "자신의 결정에", right: "끝까지 책임을 지다", meaning: "take full responsibility for one's decision" },
+      { left: "공공장소에서 기본적인", right: "질서를 잘 지키다", meaning: "keep basic public order" },
+      { left: "사회에 긍정적인", right: "영향을 미치다", meaning: "have a positive impact on society" },
+      { left: "사람에 대한 고정된", right: "편견을 버리다", meaning: "let go of fixed prejudices" },
+      { left: "안전 수칙을", right: "어기지 않다", meaning: "not violate safety rules" },
+      { left: "지역 문제 해결에", right: "직접 발 벗고 나서다", meaning: "step forward to solve local issues" },
+      { left: "친환경 기술 발전에", right: "크게 기여하다", meaning: "greatly contribute to eco-tech" },
+      { left: "시민들의 자발적인", right: "참여로 이루어지다", meaning: "be achieved through voluntary participation" }
+    ],
+    miniReading: {
+      title: "건강한 공동체를 만드는 시민의 책임",
+      segments: [
+        "우리가 함께 살아가는 ",
+        { answer: "공동체", options: ["공동체", "편견", "피해", "상식"] },
+        "가 건강하게 유지되려면 개인의 자유만큼이나 사회적 ",
+        { answer: "책임", options: ["책임", "차별", "소외", "기부"] },
+        "도 중요하다. 공공장소에서 기본적인 ",
+        { answer: "질서", options: ["질서", "후원", "봉사", "권리"] },
+        "를 지키고 타인의 권리를 존중하는 작은 실천이 사회 전체에 긍정적인 ",
+        { answer: "영향", options: ["영향", "피해", "편견", "의무"] },
+        "을 미친다. 강요가 아닌 시민들의 ",
+        { answer: "자발적인", options: ["자발적인", "이기적인", "경솔한", "소극적인"] },
+        " 참여와 나눔이 이어질 때, 차별과 소외 없는 공정한 사회가 이루어진다."
+      ],
+      fullText:
+        "우리가 함께 살아가는 공동체가 건강하게 유지되려면 개인의 자유만큼이나 사회적 책임도 중요하다. 공공장소에서 기본적인 질서를 지키고 타인의 권리를 존중하는 작은 실천이 사회 전체에 긍정적인 영향을 미친다. 강요가 아닌 시민들의 자발적인 참여와 나눔이 이어질 때, 차별과 소외 없는 공정한 사회가 이루어진다."
+    },
+    hanjaRoots: [
+      {
+        root: "공 (公 / 共)",
+        meaning: "공평하다 / 함께 (public / together)",
+        words: ["공동체", "공정하다", "공공장소", "공익", "공감하다"],
+        note: "사회 규범·공공성 주제의 TOPIK II 핵심 한자"
+      },
+      {
+        root: "책 (責) / 의 (義)",
+        meaning: "맡다 / 마땅함 (duty / righteousness)",
+        words: ["책임", "의무", "책임감", "정의", "의리"],
+        note: "쓰기 54번 논설문에서 단골로 쓰이는 규범 어휘"
+      },
+      {
+        root: "기 (寄 / 記)",
+        meaning: "맡기다, 보태다 (contribute, donate)",
+        words: ["기부", "기여하다", "기부하다"],
+        note: "사회 공헌·나눔 지문에 자주 등장"
+      },
+      {
+        root: "평 (平)",
+        meaning: "고르다, 공평하다 (equal, level)",
+        words: ["평등하다", "공평하다", "불평등", "평화"],
+        note: "인권·차별 해소 지문의 핵심 어근"
+      }
+    ],
+    wordNotes: {
+      d4_05: { syn: "임무", ant: "회피" },
+      d4_06: { syn: "책무", ant: "권리" },
+      d4_07: { syn: "자격", ant: "의무" },
+      d4_11: { syn: "선입견", ant: "객관성" },
+      d4_12: { syn: "불공정", ant: "평등" },
+      d4_16: { syn: "이바지하다", ant: "저해하다" },
+      d4_19: { syn: "준수하다", ant: "어기다" },
+      d4_20: { syn: "위반하다", ant: "지키다" },
+      d4_26: { syn: "공평하다", ant: "불공정하다" },
+      d4_29: { syn: "능동적이다", ant: "강제적이다" }
+    }
+  },
+
+  5: {
+    collocationPairs: [
+      { left: "마감 기한 전에", right: "이력서를 제출하다", meaning: "submit a resume before the deadline" },
+      { left: "실무에 필요한", right: "자격증을 취득하다", meaning: "obtain a required certificate" },
+      { left: "채용 경쟁이", right: "매우 치열하다", meaning: "recruitment competition is fierce" },
+      { left: "글로벌 역량을", right: "고루 갖추다", meaning: "possess well-rounded global skills" },
+      { left: "청년 일자리", right: "대책을 마련하다", meaning: "prepare youth job measures" },
+      { left: "조직을 성공으로", right: "이끌다", meaning: "lead an organization to success" },
+      { left: "자신의 적성에", right: "맞는 진로를 찾다", meaning: "find a career matching one's aptitude" },
+      { left: "명확한 직업 선택", right: "기준을 세우다", meaning: "set clear career selection criteria" }
+    ],
+    miniReading: {
+      title: "변화하는 채용 문화와 취업 준비",
+      segments: [
+        "최근 ",
+        { answer: "취업", options: ["취업", "퇴사", "출장", "봉사"] },
+        " 시장의 경쟁이 점점 더 ",
+        { answer: "치열해지고", options: ["치열해지고", "안정적이고", "원활해지고", "평등해지고"] },
+        " 있다. 과거와 달리 요즘 ",
+        { answer: "기업", options: ["기업", "이웃", "질서", "편견"] },
+        "들은 단순한 학벌보다 실제 ",
+        { answer: "현장", options: ["현장", "면접", "기준", "적성"] },
+        "에서 바로 활용할 수 있는 실무 능력과 협업 태도를 중시한다. 따라서 구직자는 남들의 선택을 그대로 따르기보다 자신의 적성에 맞는 진로를 고민하고, 필요한 역량을 꾸준히 ",
+        { answer: "갖추는", options: ["갖추는", "탈락하는", "어기는", "차별하는"] },
+        " 자세가 필요하다."
+      ],
+      fullText:
+        "최근 취업 시장의 경쟁이 점점 더 치열해지고 있다. 과거와 달리 요즘 기업들은 단순한 학벌보다 실제 현장에서 바로 활용할 수 있는 실무 능력과 협업 태도를 중시한다. 따라서 구직자는 남들의 선택을 그대로 따르기보다 자신의 적성에 맞는 진로를 고민하고, 필요한 역량을 꾸준히 갖추는 자세가 필요하다."
+    },
+    hanjaRoots: [
+      {
+        root: "직 (職)",
+        meaning: "직업, 직무 (job, occupation)",
+        words: ["이직", "직장", "직업", "구직", "퇴직"],
+        note: "취업·노동 영역에서 가장 생산성이 높은 한자"
+      },
+      {
+        root: "입 (入) / 퇴 (退)",
+        meaning: "들어가다 / 물러나다 (enter / leave)",
+        words: ["입사", "퇴사", "입학", "퇴근", "퇴원"],
+        note: "반의어 쌍으로 출제되는 대표 한자 대비"
+      },
+      {
+        root: "용 (用)",
+        meaning: "쓰다, 활용하다 (use, employ)",
+        words: ["채용", "채용하다", "활용", "실용적", "비용"],
+        note: "경제·직장·학술 지문 전반에 빈출"
+      },
+      {
+        root: "경 (經 / 競)",
+        meaning: "지내다 / 겨루다 (experience / compete)",
+        words: ["경력", "경험", "경쟁", "경영"],
+        note: "문맥에 따라 이력(經)과 경쟁(競)을 구별"
+      }
+    ],
+    wordNotes: {
+      d5_06: { syn: "통과", ant: "탈락" },
+      d5_07: { syn: "취직", ant: "퇴사" },
+      d5_08: { syn: "사직", ant: "입사" },
+      d5_14: { syn: "회사", ant: "개인" },
+      d5_18: { syn: "붙다", ant: "탈락하다" },
+      d5_19: { syn: "떨어지다", ant: "합격하다" },
+      d5_24: { syn: "구비하다", ant: "부족하다" },
+      d5_25: { syn: "준비하다", ant: "방치하다" },
+      d5_27: { syn: "뛰어나다", ant: "무능하다" },
+      d5_29: { syn: "견고하다", ant: "불안정하다" }
+    }
+  },
+
+  6: {
+    collocationPairs: [
+      { left: "기대 이상의 큰", right: "성과를 거두다", meaning: "achieve results beyond expectations" },
+      { left: "생산 효율성을", right: "크게 높이다", meaning: "greatly boost production efficiency" },
+      { left: "충분한 예산과 인력을", right: "미리 확보하다", meaning: "secure sufficient budget and staff" },
+      { left: "부서 간 소통이", right: "원활하게 이루어지다", meaning: "inter-departmental communication runs smoothly" },
+      { left: "업무 개선 아이디어를", right: "적극적으로 제안하다", meaning: "proactively propose workflow improvements" },
+      { left: "친환경 전환 사업을", right: "본격적으로 추진하다", meaning: "actively push forward eco-transition projects" },
+      { left: "제품의 품질을", right: "철저히 관리하다", meaning: "thoroughly manage product quality" },
+      { left: "객관적 근거로", right: "합리적으로 판단하다", meaning: "judge rationally based on objective evidence" }
+    ],
+    miniReading: {
+      title: "효율적인 업무 방식과 조직의 성과",
+      segments: [
+        "최근 많은 기업이 불필요한 ",
+        { answer: "야근", options: ["야근", "승진", "출장", "계약"] },
+        "을 줄이고 일하는 ",
+        { answer: "방식", options: ["방식", "품질", "실적", "회의"] },
+        "을 바꾸기 위해 노력하고 있다. 단순히 오래 근무하는 것보다 핵심 ",
+        { answer: "업무", options: ["업무", "보고", "평가", "전략"] },
+        "에 집중할 때 오히려 더 높은 ",
+        { answer: "성과", options: ["성과", "피해", "부담", "갈등"] },
+        "를 거둘 수 있기 때문이다. 부서 간 소통이 ",
+        { answer: "원활하고", options: ["원활하고", "치열하고", "까다롭고", "서먹하고"] },
+        " 합리적인 평가 제도가 뒷받침된다면, 기업의 경쟁력과 생산 효율은 자연스럽게 높아질 것이다."
+      ],
+      fullText:
+        "최근 많은 기업이 불필요한 야근을 줄이고 일하는 방식을 바꾸기 위해 노력하고 있다. 단순히 오래 근무하는 것보다 핵심 업무에 집중할 때 오히려 더 높은 성과를 거둘 수 있기 때문이다. 부서 간 소통이 원활하고 합리적인 평가 제도가 뒷받침된다면, 기업의 경쟁력과 생산 효율은 자연스럽게 높아질 것이다."
+    },
+    hanjaRoots: [
+      {
+        root: "효 (效)",
+        meaning: "보람, 효과 (effect, efficiency)",
+        words: ["효과", "효율적이다", "효율성", "실효성"],
+        note: "TOPIK II 읽기·쓰기에서 압도적 빈도로 등장"
+      },
+      {
+        root: "성 (成) / 실 (實)",
+        meaning: "이루다 / 실제 (achieve / actual)",
+        words: ["성과", "실적", "성공", "실현", "실무"],
+        note: "업무 결과 및 경제 지표 설명에 필수"
+      },
+      {
+        root: "방 (方)",
+        meaning: "방법, 방향 (way, method)",
+        words: ["방식", "방안", "방법", "방향"],
+        note: "기출 4회 연속 출제된 지문 핵심 뼈대 한자"
+      },
+      {
+        root: "합 (合)",
+        meaning: "맞다, 합치다 (fit, combine)",
+        words: ["합리적이다", "합의", "합격", "통합"],
+        note: "타당성·결합·통과 의미로 다양하게 파생"
+      }
+    ],
+    wordNotes: {
+      d6_06: { syn: "결실", ant: "실패" },
+      d6_12: { syn: "방법", ant: "-" },
+      d6_15: { syn: "대책", ant: "-" },
+      d6_16: { syn: "맡다", ant: "-" },
+      d6_23: { syn: "진행하다", ant: "중단하다" },
+      d6_24: { syn: "제고하다", ant: "낮추다" },
+      d6_26: { syn: "능률적이다", ant: "비효율적이다" },
+      d6_28: { syn: "타당하다", ant: "비합리적이다" },
+      d6_29: { syn: "순조롭다", ant: "막히다" },
+      d6_30: { syn: "알맞다", ant: "부적절하다" }
+    }
   }
 };
