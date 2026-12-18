@@ -6,60 +6,64 @@
   <title>TOPIK II 마스터 (어휘 45일 · 문법 93)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7fb;
+      --bg: #f3f2f0;
       --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-light: #94a3b8;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent: #7c3aed;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
+      --surface-soft: #f5f2fa;
+      --border: #e4dfee;
+      --text: #141416;
+      --text-muted: #524e5c;
+      --text-light: #8d8899;
+      --primary: #9e87c9;
+      --primary-hover: #886eb9;
+      --primary-soft: #efeaf8;
+      --accent: #7e62b5;
+      --success: #2f8f6b;
+      --success-soft: #eaf7f1;
+      --danger: #d1495b;
+      --danger-soft: #fdf0f2;
       --warn: #d97706;
-      --warn-soft: #fffbeb;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --warn-soft: #fff8eb;
+      --radius: 18px;
+      --shadow: 0 3px 14px rgba(20, 20, 22, 0.05);
+      --shadow-lg: 0 14px 36px rgba(20, 20, 22, 0.10);
       --sidebar-w: 280px;
+      --font-display: 'Montserrat', 'Noto Sans KR', sans-serif;
       --font-ko: 'Noto Sans KR', 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-cyrillic: 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-cyrillic: 'Montserrat', 'Noto Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+      --watermark-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%239e87c9' fill-opacity='0.075'%3E%3Ctext x='22' y='62' font-family='sans-serif' font-weight='900' font-size='34' transform='rotate(-14 22 62)'%3E%EA%B0%80%3C/text%3E%3Ctext x='110' y='145' font-family='sans-serif' font-weight='900' font-size='30' transform='rotate(-14 110 145)'%3E%EA%BF%88%3C/text%3E%3Cpath d='M132 34 L136 46 L148 50 L136 54 L132 66 L128 54 L116 50 L128 46 Z' fill-opacity='0.14'/%3E%3Cpath d='M44 128 L46.5 135 L53.5 137.5 L46.5 140 L44 147 L41.5 140 L34.5 137.5 L41.5 135 Z' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-soft: #1e293b;
-      --border: #273449;
-      --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-light: #94a3b8;
-      --primary: #60a5fa;
-      --primary-hover: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --accent: #a78bfa;
-      --success: #34d399;
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(239, 68, 68, 0.16);
+      --bg: #111114;
+      --surface: #19191f;
+      --surface-soft: #23212c;
+      --border: #2f2c3c;
+      --text: #f5f4f8;
+      --text-muted: #c4bfd2;
+      --text-light: #8d87a0;
+      --primary: #b39ddb;
+      --primary-hover: #9e87c9;
+      --primary-soft: rgba(179, 157, 219, 0.16);
+      --accent: #c7b4eb;
+      --success: #52c49a;
+      --success-soft: rgba(82, 196, 154, 0.15);
+      --danger: #f07182;
+      --danger-soft: rgba(240, 113, 130, 0.15);
       --warn: #fbbf24;
-      --warn-soft: rgba(245, 158, 11, 0.16);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.5);
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.58);
+      --watermark-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23b39ddb' fill-opacity='0.065'%3E%3Ctext x='22' y='62' font-family='sans-serif' font-weight='900' font-size='34' transform='rotate(-14 22 62)'%3E%EA%B0%80%3C/text%3E%3Ctext x='110' y='145' font-family='sans-serif' font-weight='900' font-size='30' transform='rotate(-14 110 145)'%3E%EA%BF%88%3C/text%3E%3Cpath d='M132 34 L136 46 L148 50 L136 54 L132 66 L128 54 L116 50 L128 46 Z' fill-opacity='0.14'/%3E%3Cpath d='M44 128 L46.5 135 L53.5 137.5 L46.5 140 L44 147 L41.5 140 L34.5 137.5 L41.5 135 Z' fill-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font-ko);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--watermark-svg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
@@ -105,12 +109,103 @@
       color: var(--text);
     }
     .brand-badge {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
+      background: #141416;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-style: italic;
       font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      border: 1.5px solid var(--primary);
+    }
+    [data-theme="dark"] .brand-badge {
+      background: var(--primary);
+      color: #141416;
+    }
+    .back-hub-btn {
+      width: 100%;
+      margin-bottom: 10px;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .back-hub-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border-color: var(--primary);
+    }
+    .course-switcher {
+      position: relative;
+    }
+    .course-switch-btn {
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      font-family: var(--font-ko);
+    }
+    .course-switch-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .course-switch-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      min-width: 220px;
+      display: none;
+      z-index: 80;
+    }
+    .course-switch-menu.open { display: block; }
+    .course-switch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+    .course-switch-item:hover { background: var(--surface-soft); }
+    .course-switch-item.active {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      pointer-events: none;
+    }
+    .course-switch-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 5px 6px;
     }
     .overall-progress {
       margin-top: 14px;
@@ -128,7 +223,7 @@
     }
     .progress-track {
       height: 7px;
-      background: #dbeafe;
+      background: var(--border);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -187,7 +282,7 @@
     .day-item:hover { background: var(--surface-soft); }
     .day-item.active {
       background: var(--primary-soft);
-      border-color: #bfdbfe;
+      border-color: var(--primary);
       color: var(--primary);
     }
     .day-item.locked {
@@ -421,7 +516,7 @@
     }
     [data-theme="dark"] .example-box mark {
       background: rgba(96, 165, 250, 0.25);
-      color: #93c5fd;
+      color: var(--primary);
     }
     [data-theme="dark"] .search-box,
     [data-theme="dark"] .typing-input,
@@ -435,7 +530,7 @@
     [data-theme="dark"] .day-item.active {
       border-color: rgba(96, 165, 250, 0.4);
     }
-    [data-theme="dark"] .lang-tag.en { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+    [data-theme="dark"] .lang-tag.en { background: rgba(179, 157, 219, 0.25); color: var(--primary); }
     [data-theme="dark"] .lang-tag.ru { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
     [data-theme="dark"] .lang-tag.uk { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
     [data-theme="dark"] .syn-pill { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
@@ -445,7 +540,7 @@
     [data-theme="dark"] .timer-pill { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     [data-theme="dark"] .srs-btn.again { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
     [data-theme="dark"] .srs-btn.hard { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
-    [data-theme="dark"] .srs-btn.good { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+    [data-theme="dark"] .srs-btn.good { background: rgba(179, 157, 219, 0.18); color: var(--primary); border-color: rgba(179, 157, 219, 0.4); }
     [data-theme="dark"] .srs-btn.easy { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
     [data-theme="dark"] .autoplay-bar { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--border); }
     [data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
@@ -457,7 +552,7 @@
     [data-theme="dark"] .quiz-type-card.selected,
     [data-theme="dark"] .choice-btn:hover:not(:disabled),
     [data-theme="dark"] .match-tile.selected {
-      color: #93c5fd;
+      color: var(--primary);
     }
 
     /* Mode Tabs */
@@ -532,7 +627,7 @@
     .pill-btn.active {
       background: var(--primary-soft);
       color: var(--primary);
-      border-color: #93c5fd;
+      border-color: var(--primary);
     }
 
     /* Word Grid */
@@ -633,7 +728,7 @@
       margin-top: 2px;
       flex-shrink: 0;
     }
-    .lang-tag.en { background: #dbeafe; color: #1d4ed8; }
+    .lang-tag.en { background: var(--primary-soft); color: var(--primary-hover); }
     .lang-tag.ru { background: #fce7f3; color: #be185d; }
     .lang-tag.uk { background: #fef3c7; color: #b45309; }
 
@@ -649,7 +744,7 @@
       gap: 8px;
     }
     .example-box mark {
-      background: #dbeafe;
+      background: var(--primary-soft);
       color: #1e40af;
       font-weight: 700;
       padding: 0 3px;
@@ -1215,7 +1310,7 @@
       font-weight: 700;
       padding: 3px 10px;
       margin: 0 3px;
-      border: 2px solid #93c5fd;
+      border: 2px solid var(--primary);
       border-radius: 8px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -1392,7 +1487,7 @@
     .srs-btn small { font-size: 11px; font-weight: 600; opacity: 0.8; }
     .srs-btn.again { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
     .srs-btn.hard { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
-    .srs-btn.good { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+    .srs-btn.good { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-hover); }
     .srs-btn.easy { border-color: #86efac; background: #ecfdf5; color: #047857; }
     .srs-btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
 
@@ -1750,6 +1845,7 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
+        <a class="back-hub-btn" id="backHubBtn" href="https://ness-96.github.io/gaga-korean/vocab/">← 전체 코스 선택</a>
         <div class="brand">
           <span>TOPIK II 마스터</span>
           <span class="brand-badge">45일</span>
@@ -1803,6 +1899,10 @@
           </div>
 
           <div class="global-controls">
+            <div class="course-switcher" id="courseSwitcher">
+              <button class="course-switch-btn" id="courseSwitchBtn" type="button" aria-expanded="false">🎓 TOPIK II ▾</button>
+              <div class="course-switch-menu" id="courseSwitchMenu"></div>
+            </div>
             <div class="lang-dropdown" id="langDropdown">
               <button class="ui-lang-btn" id="uiLangBtn" aria-label="사이트 언어 선택" aria-expanded="false"></button>
               <div class="lang-menu" id="uiLangMenu"></div>
@@ -1842,5 +1942,92 @@
   <script src="data-topik-exam.js?v=20261211_1"></script>
   <script src="data-grammar.js?v=20261211_1"></script>
   <script src="app.js?v=20261211_1"></script>
+  <script>
+    (function () {
+      const COURSE_LABELS = {
+        ko: {
+          back: "← 전체 코스 선택",
+          btn: "🎓 과정 선택 ▾",
+          hub: "🏠 전체 코스 메뉴",
+          vowels: "🎤 한글 모음 발음",
+          b1: "🌱 초급 1 (1~16과)",
+          b2: "🌿 초급 2 (1~16과)",
+          i1: "📘 중급 1 (1~15과)",
+          topik: "🎓 TOPIK II (현재)"
+        },
+        ru: {
+          back: "← Все курсы",
+          btn: "🎓 Курсы ▾",
+          hub: "🏠 Все курсы (Меню)",
+          vowels: "🎤 Гласные (AI-коуч)",
+          b1: "🌱 Начальный 1 (1–16)",
+          b2: "🌿 Начальный 2 (1–16)",
+          i1: "📘 Средний 1 (1–15)",
+          topik: "🎓 TOPIK II (текущий)"
+        },
+        uk: {
+          back: "← Усі курси",
+          btn: "🎓 Курси ▾",
+          hub: "🏠 Усі курси (Меню)",
+          vowels: "🎤 Голосні (AI-коуч)",
+          b1: "🌱 Початковий 1 (1–16)",
+          b2: "🌿 Початковий 2 (1–16)",
+          i1: "📘 Середній 1 (1–15)",
+          topik: "🎓 TOPIK II (поточний)"
+        },
+        en: {
+          back: "← All Courses",
+          btn: "🎓 Courses ▾",
+          hub: "🏠 Course Hub",
+          vowels: "🎤 Korean Vowels AI",
+          b1: "🌱 Beginner 1 (L1–16)",
+          b2: "🌿 Beginner 2 (L1–16)",
+          i1: "📘 Intermediate 1 (L1–15)",
+          topik: "🎓 TOPIK II (current)"
+        }
+      };
+
+      const BASE_HUB = "https://ness-96.github.io/gaga-korean";
+      const btn = document.getElementById("courseSwitchBtn");
+      const menu = document.getElementById("courseSwitchMenu");
+      const backBtn = document.getElementById("backHubBtn");
+
+      function renderCourseNav() {
+        const lang = document.documentElement.getAttribute("lang") || "ko";
+        const L = COURSE_LABELS[lang] || COURSE_LABELS.ko;
+        if (backBtn) backBtn.textContent = L.back;
+        if (btn) btn.textContent = L.btn;
+        if (menu) {
+          menu.innerHTML = `
+            <a class="course-switch-item" href="${BASE_HUB}/vocab/"><span>${L.hub}</span></a>
+            <div class="course-switch-divider"></div>
+            <a class="course-switch-item" href="${BASE_HUB}/vowels/"><span>${L.vowels}</span></a>
+            <a class="course-switch-item" href="${BASE_HUB}/vocab/#b1"><span>${L.b1}</span></a>
+            <a class="course-switch-item" href="${BASE_HUB}/vocab/#b2"><span>${L.b2}</span></a>
+            <a class="course-switch-item" href="${BASE_HUB}/vocab/#i1"><span>${L.i1}</span></a>
+            <a class="course-switch-item active" href="#"><span>${L.topik}</span><span>✓</span></a>
+          `;
+        }
+      }
+
+      if (btn && menu) {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = menu.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", () => {
+          menu.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      renderCourseNav();
+      new MutationObserver(renderCourseNav).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+      });
+    })();
+  </script>
 </body>
 </html>
