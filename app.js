@@ -444,6 +444,9 @@
       currentAudio.currentTime = 0;
       currentAudio = null;
     }
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
   }
 
   function todayStr() {
@@ -513,21 +516,69 @@
     el._t = setTimeout(() => el.classList.remove("show"), 2000);
   }
 
+  function resolveAudioText(key) {
+    if (!key) return "";
+    let m = /^d(\d+)_(\d+)_(w|ex)$/.exec(key);
+    if (m) {
+      const dayData = window.TOPIK_VOCAB_DATA && window.TOPIK_VOCAB_DATA[Number(m[1])];
+      const w = dayData && dayData.words && dayData.words.find((x) => x.id === `d${m[1]}_${m[2]}`);
+      if (w) return m[3] === "w" ? w.word : w.ex;
+    }
+    m = /^colloc_(\d+)_(\d+)$/.exec(key);
+    if (m) {
+      const ex = window.TOPIK_EXTRA_DATA && window.TOPIK_EXTRA_DATA[Number(m[1])];
+      const p = ex && ex.collocationPairs && ex.collocationPairs[Number(m[2])];
+      if (p) return `${p.left} ${p.right}`;
+    }
+    m = /^reading_(\d+)$/.exec(key);
+    if (m) {
+      const ex = window.TOPIK_EXTRA_DATA && window.TOPIK_EXTRA_DATA[Number(m[1])];
+      if (ex && ex.miniReading && ex.miniReading.fullText) return ex.miniReading.fullText;
+    }
+    return "";
+  }
+
+  function speakKoreanFallback(text, onEnd) {
+    if (!text || !("speechSynthesis" in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 0.96;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
+      if (koVoice) u.voice = koVoice;
+      if (onEnd) {
+        u.onend = () => onEnd();
+        u.onerror = () => onEnd();
+      }
+      window.speechSynthesis.speak(u);
+    } catch {
+      if (onEnd) onEnd();
+    }
+  }
+
   function playAudioKey(key, onEnd) {
     stopAudio();
     const audio = new Audio(`audio/${key}.mp3`);
     currentAudio = audio;
-    if (onEnd) {
-      audio.onended = () => {
-        if (currentAudio === audio) onEnd();
-      };
-      audio.onerror = () => {
-        if (currentAudio === audio) onEnd();
-      };
-    }
-    audio.play().catch(() => {
-      if (onEnd) onEnd();
-    });
+    let fellBack = false;
+    const fallback = () => {
+      if (fellBack || currentAudio !== audio) return;
+      fellBack = true;
+      currentAudio = null;
+      const text = resolveAudioText(key);
+      if (text) speakKoreanFallback(text, onEnd);
+      else if (onEnd) onEnd();
+    };
+    audio.onended = () => {
+      if (currentAudio === audio && onEnd) onEnd();
+    };
+    audio.onerror = fallback;
+    audio.play().catch(fallback);
   }
 
   function escapeHtml(str) {
